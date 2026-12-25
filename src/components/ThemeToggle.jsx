@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { Sun, Moon } from 'lucide-react'
 
 function getInitialTheme() {
@@ -30,18 +30,11 @@ export default function ThemeToggle() {
     <button
       onClick={() => setDark(d => !d)}
       title={dark ? 'Light mode' : 'Dark mode'}
-      className="
-        fixed bottom-24 right-5 z-40
-        w-8 h-8 flex items-center justify-center
-        rounded-xl
-        bg-black/40 backdrop-blur-sm
-        border border-white/10
-        text-white/30 hover:text-white/70
-        hover:border-white/25 hover:bg-black/60
-        transition-all duration-200 active:scale-90
-      "
+      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      className="mr-floating-ctrl"
+      style={{ bottom: 64 }}
     >
-      {dark ? <Sun size={13} /> : <Moon size={13} />}
+      {dark ? <Sun size={16} /> : <Moon size={16} />}
     </button>
   )
 }

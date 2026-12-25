@@ -174,24 +174,24 @@ function MiniLeaderboard({ top5, myId, myRank, myScore, myNickname }) {
   const isMeInTop5 = top5.some(p => p.user_id === myId)
 
   return (
-    <div style={{ width: '100%', maxWidth: 640, marginBottom: 12 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 4, overflowX: 'auto', paddingBottom: 2 }}>
+    <div dir="ltr" style={{ width: '100%', maxWidth: 680 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, overflowX: 'auto', paddingBottom: 4 }}>
         {top5.map(p => {
           const isMe = p.user_id === myId
           return (
             <div key={p.user_id} style={{
-              display: 'flex', alignItems: 'center', gap: 5,
-              padding: '3px 8px', flexShrink: 0,
+              display: 'inline-flex', alignItems: 'center', gap: 6,
+              padding: '5px 10px', flexShrink: 0, borderRadius: 'var(--r-xs)',
               border: `1px solid ${isMe ? 'var(--ink)' : 'var(--rule)'}`,
               background: isMe ? 'var(--ink)' : 'var(--paper-2)',
             }}>
-              <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: isMe ? 'var(--paper-2)' : 'var(--ink-4)' }}>
+              <span dir="ltr" style={{ fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 600, color: isMe ? 'var(--paper-2)' : 'var(--ink-3)' }}>
                 #{p.rank}
               </span>
-              <span style={{ fontFamily: 'var(--sans)', fontSize: 11, fontWeight: 600, color: isMe ? 'var(--paper)' : 'var(--ink)', maxWidth: 64, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <span dir="auto" style={{ unicodeBidi: 'isolate', fontFamily: 'var(--arabic), var(--sans)', fontSize: 12, fontWeight: 600, color: isMe ? 'var(--paper)' : 'var(--ink)', maxWidth: 96, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {p.nickname}
               </span>
-              <span style={{ fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 700, color: isMe ? 'var(--paper)' : 'var(--ink)' }}>
+              <span dir="ltr" style={{ fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700, color: isMe ? 'var(--gold)' : 'var(--navy)' }}>
                 {p.score}
               </span>
             </div>
@@ -199,17 +199,17 @@ function MiniLeaderboard({ top5, myId, myRank, myScore, myNickname }) {
         })}
         {!isMeInTop5 && myRank && (
           <>
-            <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--ink-4)' }}>···</span>
+            <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-4)' }}>···</span>
             <div style={{
-              display: 'flex', alignItems: 'center', gap: 5,
-              padding: '3px 8px', flexShrink: 0,
+              display: 'inline-flex', alignItems: 'center', gap: 6,
+              padding: '5px 10px', flexShrink: 0, borderRadius: 'var(--r-xs)',
               border: '1px solid var(--ink)', background: 'var(--ink)',
             }}>
-              <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--paper-2)' }}>#{myRank}</span>
-              <span style={{ fontFamily: 'var(--sans)', fontSize: 11, fontWeight: 600, color: 'var(--paper)', maxWidth: 64, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <span dir="ltr" style={{ fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 600, color: 'var(--paper-2)' }}>#{myRank}</span>
+              <span dir="auto" style={{ unicodeBidi: 'isolate', fontFamily: 'var(--arabic), var(--sans)', fontSize: 12, fontWeight: 600, color: 'var(--paper)', maxWidth: 96, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {myNickname}
               </span>
-              <span style={{ fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 700, color: 'var(--paper)' }}>{myScore}</span>
+              <span dir="ltr" style={{ fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700, color: 'var(--gold)' }}>{myScore}</span>
             </div>
           </>
         )}
@@ -509,7 +509,7 @@ export default function PlayerGameView() {
       </div>
 
       {/* ── Main area ─────────────────────────────────────────────────── */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', overflowY: 'auto', padding: '16px', paddingBottom: 24 }}>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', overflowY: 'auto', padding: '16px 16px 104px' }}>
 
         {/* ────────── LOBBY ────────────────────────────────────────────── */}
         {room.status === 'lobby' && (
@@ -524,14 +524,10 @@ export default function PlayerGameView() {
                     fontFamily="Fraunces, Georgia, serif" fontSize="22" fontWeight="500" fill="var(--ink)">MR</text>
                 </svg>
                 <div style={{ position: 'absolute', inset: -8, border: '1px solid var(--rule)', borderRadius: '50%', animation: 'mr-ring-pulse 2.6s ease-in-out infinite' }} />
-                <style>{`
-                  @keyframes mr-spin-slow  { to { transform: rotate(360deg); } }
-                  @keyframes mr-ring-pulse { 0%,100%{transform:scale(1);opacity:0.6} 50%{transform:scale(1.1);opacity:0.15} }
-                `}</style>
               </div>
               <p className="folio" style={{ marginBottom: 10, letterSpacing: '0.25em' }}>YOU'RE IN</p>
-              <h2 style={{ fontFamily: 'var(--serif)', fontSize: 28, fontWeight: 400, color: 'var(--ink)', margin: '0 0 8px', lineHeight: 1.1 }}>
-                Waiting for<br /><em style={{ fontWeight: 300, color: 'var(--burgundy)' }}>{room.title}</em>
+              <h2 style={{ fontFamily: 'var(--serif)', fontSize: 28, fontWeight: 400, color: 'var(--ink)', margin: '0 0 8px', lineHeight: 1.15 }}>
+                Waiting for<br /><em style={{ fontWeight: 400, color: 'var(--burgundy)' }}>{room.title}</em>
               </h2>
             </div>
           </div>
@@ -539,50 +535,56 @@ export default function PlayerGameView() {
 
         {/* ────────── PLAYING ──────────────────────────────────────────── */}
         {room.status === 'playing' && currentQ && (
-          <div style={{ width: '100%', maxWidth: 640, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div className="mr-fade-up" style={{ width: '100%', maxWidth: 680, display: 'flex', flexDirection: 'column', gap: 12 }}>
 
             {player?.joined_at_question_index > 0 && (
-              <div style={{ border: '1px solid var(--gold)', background: 'rgba(176,137,68,0.06)', padding: '8px 12px', display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--gold)' }}>!</span>
-                <span className="ar" style={{ fontSize: 12, color: 'var(--gold)' }}>دخلت من سؤال {player.joined_at_question_index + 1} — الأسئلة السابقة محسوبة صفر.</span>
+              <div style={{ border: '1px solid var(--gold)', borderRadius: 'var(--r-sm)', background: 'color-mix(in srgb, var(--gold) 8%, var(--paper))', padding: '8px 12px', display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--gold)', fontWeight: 700 }}>!</span>
+                <span className="ar" style={{ fontSize: 12.5, color: 'var(--gold)' }}>دخلت من سؤال {player.joined_at_question_index + 1} — الأسئلة السابقة محسوبة صفر.</span>
               </div>
             )}
 
-            <MiniLeaderboard top5={liveTop5} myId={myId} myRank={liveMyRank ?? player?.rank} myScore={player?.score} myNickname={player?.nickname} />
-
-            <CutStatus players={sortedPlayers} myId={myId} cutSize={cutSize} />
-
-            {/* Full leaderboard toggle */}
-            <div style={{ display: 'flex', justifyContent: 'center' }}>
+            {/* Compact leaderboard strip + full board button */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <MiniLeaderboard top5={liveTop5} myId={myId} myRank={liveMyRank ?? player?.rank} myScore={player?.score} myNickname={player?.nickname} />
+              </div>
               <button
                 onClick={() => setShowFullBoard(true)}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 6,
-                  padding: '7px 14px', border: '1px solid var(--rule)', background: 'var(--paper-2)',
-                  fontFamily: 'var(--sans)', fontSize: 12, fontWeight: 600, color: 'var(--ink)',
-                  cursor: 'pointer', transition: 'all 150ms',
-                }}
+                className="btn btn-soft btn-sm"
+                style={{ flexShrink: 0, minHeight: 32, padding: '4px 10px', gap: 5 }}
               >
-                <Trophy size={13} style={{ color: 'var(--gold)' }} />
-                <span className="ar">الترتيب الكامل ({sortedPlayers.length})</span>
+                <Trophy size={12} style={{ color: 'var(--gold)' }} />
+                <span className="ar" style={{ fontSize: 11.5, fontFamily: 'var(--arabic)' }}>({sortedPlayers.length}) الترتيب</span>
               </button>
             </div>
 
+            <CutStatus players={sortedPlayers} myId={myId} cutSize={cutSize} />
+
             {/* Question card */}
             <div dir={getDir(currentQ.question, room.force_rtl)} style={{
-              border: '1px solid var(--rule)', borderBottomWidth: 2, borderBottomColor: 'var(--ink)',
-              padding: '16px', background: 'var(--paper)',
+              border: '1px solid var(--rule)', borderBottom: '2px solid var(--ink)',
+              borderRadius: 'var(--r-sm)', padding: 'clamp(16px, 3vw, 22px)',
+              background: 'var(--paper)', boxShadow: 'var(--shadow-1)',
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-                <span className="folio" style={{ letterSpacing: '0.2em', color: 'var(--burgundy)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, gap: 8 }}>
+                <span className="folio" style={{ letterSpacing: '0.18em', color: 'var(--burgundy)', fontWeight: 600 }}>
                   Q {room.current_question_index + 1} / {room.questions.questions.length}
                 </span>
+                <div style={{ flex: 1, maxWidth: 160, height: 3, background: 'var(--rule)', borderRadius: 2, overflow: 'hidden' }}>
+                  <div style={{
+                    height: '100%',
+                    width: `${((room.current_question_index + 1) / room.questions.questions.length) * 100}%`,
+                    background: 'var(--burgundy)',
+                    transition: 'width 280ms var(--ease-out)',
+                  }} />
+                </div>
               </div>
-              <p style={{ fontFamily: 'var(--serif)', fontSize: questionFontSize(currentQ.question), fontWeight: 500, color: 'var(--ink)', lineHeight: 1.55, margin: 0 }}>
+              <p style={{ fontFamily: 'var(--serif)', fontSize: questionFontSize(currentQ.question), fontWeight: 500, color: 'var(--ink)', lineHeight: 1.6, margin: 0 }}>
                 <MathText text={currentQ.question} dir={getDir(currentQ.question, room.force_rtl)} />
               </p>
               {currentQ.image_url && (
-                <QuestionImage src={currentQ.image_url} style={{ width: '100%', maxHeight: 160, objectFit: 'contain', marginTop: 12, border: '1px solid var(--rule)' }} />
+                <QuestionImage src={currentQ.image_url} style={{ width: '100%', maxHeight: 200, objectFit: 'contain', marginTop: 14, border: '1px solid var(--rule)', borderRadius: 'var(--r-xs)' }} />
               )}
               {room.countdown_started_at && (
                 <PlayerCountdown
@@ -596,10 +598,10 @@ export default function PlayerGameView() {
 
             {room.is_paused && (
               <div style={{
-                background: 'rgba(176,137,68,0.15)', border: '1px solid var(--gold)',
-                borderRadius: 4, padding: '10px 14px', marginBottom: 12, textAlign: 'center',
+                background: 'color-mix(in srgb, var(--gold) 12%, var(--paper))', border: '1px solid var(--gold)',
+                borderRadius: 'var(--r-sm)', padding: '10px 14px', textAlign: 'center',
               }}>
-                <span className="ar" style={{ color: 'var(--gold)', fontWeight: 700, fontSize: 13, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+                <span className="ar" style={{ color: 'var(--gold)', fontWeight: 700, fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                   <span>⏸</span> المسابقة موقوفة مؤقتاً من قِبل المضيف — الوقت متوقف تماماً
                 </span>
               </div>
@@ -607,64 +609,66 @@ export default function PlayerGameView() {
 
             {answerError && (
               <div role="alert" className="ar" dir="rtl" style={{
-                border: '1px solid var(--alert)', background: 'rgba(180,48,57,0.08)',
-                color: 'var(--alert)', padding: '10px 14px', marginBottom: 12,
+                border: '1px solid var(--alert)', borderRadius: 'var(--r-sm)',
+                background: 'color-mix(in srgb, var(--alert) 8%, var(--paper))',
+                color: 'var(--alert)', padding: '10px 14px',
                 fontSize: 13, fontWeight: 600, textAlign: 'center',
               }}>
                 {answerError}
               </div>
             )}
 
-            {/* Choices */}
+            {/* Choices — 1 col on mobile, 2 cols on tablet/desktop */}
             {!answerLocked ? (
-              <div dir={getDir(currentQ.question, room.force_rtl)} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                {currentQ.choices.map((choice, idx) => (
-                  <button key={idx} onClick={() => handleChoiceClick(idx)} style={{
-                    display: 'flex', alignItems: 'center', gap: 10,
-                    padding: '12px 14px',
-                    background: 'var(--paper)', color: 'var(--ink)',
-                    border: '1px solid var(--rule)', borderBottomWidth: 2, borderBottomColor: 'var(--ink)',
-                    cursor: 'pointer', textAlign: 'left',
-                    transition: 'background 80ms',
-                  }}
-                    onMouseEnter={e => e.currentTarget.style.background = 'var(--paper-2)'}
-                    onMouseLeave={e => e.currentTarget.style.background = 'var(--paper)'}
-                  >
-                    <span style={{
-                      width: 26, height: 26, flexShrink: 0,
-                      border: '1px solid var(--rule)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 700, color: 'var(--ink-3)',
-                    }}>
-                      {String.fromCharCode(65 + idx)}
-                    </span>
-                    <span style={{ fontFamily: 'var(--serif)', fontSize: 14, fontWeight: 500, color: 'var(--ink)', lineHeight: 1.4 }}>
-                      <MathText text={choice} dir={getDir(choice, room.force_rtl)} />
-                    </span>
-                  </button>
-                ))}
+              <div dir={getDir(currentQ.question, room.force_rtl)} className="mr-choice-grid">
+                {currentQ.choices.map((choice, idx) => {
+                  const accents = ['var(--choice-a)', 'var(--choice-b)', 'var(--choice-c)', 'var(--choice-d)']
+                  const accent = accents[idx] || 'var(--ink-3)'
+                  return (
+                    <button
+                      key={idx}
+                      onClick={() => handleChoiceClick(idx)}
+                      className="mr-choice-btn"
+                      style={{ '--choice-accent': accent }}
+                    >
+                      <span style={{
+                        width: 28, height: 28, flexShrink: 0, borderRadius: 'var(--r-xs)',
+                        border: `1px solid ${accent}`,
+                        background: `color-mix(in srgb, ${accent} 10%, transparent)`,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700, color: accent,
+                      }}>
+                        {String.fromCharCode(65 + idx)}
+                      </span>
+                      <span style={{ flex: 1, fontFamily: 'var(--serif)', fontSize: 14.5, fontWeight: 500, color: 'var(--ink)', lineHeight: 1.45, textAlign: 'start' }}>
+                        <MathText text={choice} dir={getDir(choice, room.force_rtl)} />
+                      </span>
+                    </button>
+                  )
+                })}
               </div>
             ) : (
-              <div dir={getDir(currentQ.question, room.force_rtl)} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              <div dir={getDir(currentQ.question, room.force_rtl)} className="mr-choice-grid">
                 {currentQ.choices.map((choice, idx) => {
                   const isPicked = idx === selectedChoice
                   return (
                     <div key={idx} style={{
-                      display: 'flex', alignItems: 'center', gap: 10,
-                      padding: '12px 14px',
+                      display: 'flex', alignItems: 'center', gap: 12, minHeight: 54,
+                      padding: '12px 14px', borderRadius: 'var(--r-sm)',
                       background: isPicked ? 'var(--ink)' : 'var(--paper)',
                       border: `1px solid ${isPicked ? 'var(--ink)' : 'var(--rule)'}`,
                       opacity: isPicked ? 1 : 0.35,
                     }}>
                       <span style={{
-                        width: 26, height: 26, flexShrink: 0,
+                        width: 28, height: 28, flexShrink: 0, borderRadius: 'var(--r-xs)',
                         border: `1px solid ${isPicked ? 'var(--paper-2)' : 'var(--rule)'}`,
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 700,
+                        fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
                         color: isPicked ? 'var(--paper)' : 'var(--ink-3)',
                       }}>
                         {String.fromCharCode(65 + idx)}
                       </span>
-                      <span style={{ fontFamily: 'var(--serif)', fontSize: 14, fontWeight: 500, color: isPicked ? 'var(--paper)' : 'var(--ink)', lineHeight: 1.4 }}>
+                      <span style={{ flex: 1, fontFamily: 'var(--serif)', fontSize: 14.5, fontWeight: 500, color: isPicked ? 'var(--paper)' : 'var(--ink)', lineHeight: 1.45, textAlign: 'start' }}>
                         <MathText text={choice} dir={getDir(choice, room.force_rtl)} />
                       </span>
                     </div>
@@ -676,8 +680,7 @@ export default function PlayerGameView() {
             {answerLocked && !revealedResult && (
               <div style={{ textAlign: 'center', padding: '8px 0', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
                 <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--burgundy)', animation: 'mr-dot-pulse 1.6s ease-in-out infinite' }} />
-                <span className="ar" style={{ fontSize: 12, color: 'var(--ink-3)' }}>في انتظار الكشف…</span>
-                <style>{`@keyframes mr-dot-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.3;transform:scale(0.6)} }`}</style>
+                <span className="ar" style={{ fontSize: 12.5, color: 'var(--ink-3)' }}>في انتظار الكشف…</span>
               </div>
             )}
           </div>
@@ -685,74 +688,70 @@ export default function PlayerGameView() {
 
         {/* ────────── REVEALING ────────────────────────────────────────── */}
         {room.status === 'revealing' && currentQ && (
-          <div style={{ width: '100%', maxWidth: 640, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div className="mr-fade-up" style={{ width: '100%', maxWidth: 680, display: 'flex', flexDirection: 'column', gap: 12 }}>
 
-            <MiniLeaderboard top5={liveTop5} myId={myId} myRank={liveMyRank ?? player?.rank} myScore={player?.score} myNickname={player?.nickname} />
-
-            <CutStatus players={sortedPlayers} myId={myId} cutSize={cutSize} />
-
-            {/* Full leaderboard toggle */}
-            <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <MiniLeaderboard top5={liveTop5} myId={myId} myRank={liveMyRank ?? player?.rank} myScore={player?.score} myNickname={player?.nickname} />
+              </div>
               <button
                 onClick={() => setShowFullBoard(true)}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 6,
-                  padding: '7px 14px', border: '1px solid var(--rule)', background: 'var(--paper-2)',
-                  fontFamily: 'var(--sans)', fontSize: 12, fontWeight: 600, color: 'var(--ink)',
-                  cursor: 'pointer', transition: 'all 150ms',
-                }}
+                className="btn btn-soft btn-sm"
+                style={{ flexShrink: 0, minHeight: 32, padding: '4px 10px', gap: 5 }}
               >
-                <Trophy size={13} style={{ color: 'var(--gold)' }} />
-                <span className="ar">الترتيب الكامل ({sortedPlayers.length})</span>
+                <Trophy size={12} style={{ color: 'var(--gold)' }} />
+                <span className="ar" style={{ fontSize: 11.5, fontFamily: 'var(--arabic)' }}>({sortedPlayers.length}) الترتيب</span>
               </button>
             </div>
 
+            <CutStatus players={sortedPlayers} myId={myId} cutSize={cutSize} />
+
             {/* Question (dimmed) */}
             <div dir={getDir(currentQ.question, room.force_rtl)} style={{
-              border: '1px solid var(--rule)', padding: '12px 16px',
+              border: '1px solid var(--rule)', borderRadius: 'var(--r-sm)', padding: '14px 18px',
               background: 'var(--paper-2)',
             }}>
-              <p style={{ fontFamily: 'var(--serif)', fontSize: questionFontSize(currentQ.question), color: 'var(--ink-3)', margin: 0, lineHeight: 1.5 }}>
+              <p style={{ fontFamily: 'var(--serif)', fontSize: questionFontSize(currentQ.question), color: 'var(--ink-2)', margin: 0, lineHeight: 1.55 }}>
                 <MathText text={currentQ.question} dir={getDir(currentQ.question, room.force_rtl)} />
               </p>
               {currentQ.image_url && (
-                <QuestionImage src={currentQ.image_url} style={{ width: '100%', maxHeight: 120, objectFit: 'contain', marginTop: 10, border: '1px solid var(--rule)' }} />
+                <QuestionImage src={currentQ.image_url} style={{ width: '100%', maxHeight: 140, objectFit: 'contain', marginTop: 10, border: '1px solid var(--rule)', borderRadius: 'var(--r-xs)' }} />
               )}
             </div>
 
             {/* Revealed choices */}
-            <div dir={getDir(currentQ.question, room.force_rtl)} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+            <div dir={getDir(currentQ.question, room.force_rtl)} className="mr-choice-grid">
               {currentQ.choices.map((choice, idx) => {
                 const revealedAnswer = room.revealed_answers?.[room.current_question_index]
                 const isCorrect = choice === revealedAnswer
                 const isPicked  = idx === selectedChoice
                 return (
                   <div key={idx} style={{
-                    display: 'flex', alignItems: 'center', gap: 10,
-                    padding: '12px 14px',
+                    display: 'flex', alignItems: 'center', gap: 12, minHeight: 54,
+                    padding: '12px 14px', borderRadius: 'var(--r-sm)',
                     border: isCorrect
-                      ? '2px solid #22c55e'
+                      ? '2px solid var(--success)'
                       : isPicked
-                        ? `2px solid var(--alert)`
+                        ? '2px solid var(--alert)'
                         : '1px solid var(--rule)',
                     background: isCorrect
-                      ? 'rgba(34,197,94,0.07)'
+                      ? 'color-mix(in srgb, var(--success) 10%, var(--paper))'
                       : isPicked
-                        ? 'rgba(180,48,57,0.07)'
+                        ? 'color-mix(in srgb, var(--alert) 9%, var(--paper))'
                         : 'var(--paper)',
-                    opacity: (!isCorrect && !isPicked) ? 0.3 : 1,
+                    opacity: (!isCorrect && !isPicked) ? 0.35 : 1,
                   }}>
                     <span style={{
-                      width: 26, height: 26, flexShrink: 0,
-                      background: isCorrect ? '#22c55e' : isPicked ? 'var(--alert)' : 'transparent',
-                      border: `1px solid ${isCorrect ? '#22c55e' : isPicked ? 'var(--alert)' : 'var(--rule)'}`,
+                      width: 28, height: 28, flexShrink: 0, borderRadius: 'var(--r-xs)',
+                      background: isCorrect ? 'var(--success)' : isPicked ? 'var(--alert)' : 'transparent',
+                      border: `1px solid ${isCorrect ? 'var(--success)' : isPicked ? 'var(--alert)' : 'var(--rule)'}`,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 700,
-                      color: (isCorrect || isPicked) ? 'var(--paper)' : 'var(--ink-3)',
+                      fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
+                      color: (isCorrect || isPicked) ? '#F4F1EA' : 'var(--ink-3)',
                     }}>
                       {isCorrect ? '✓' : isPicked ? '✗' : String.fromCharCode(65 + idx)}
                     </span>
-                    <span style={{ fontFamily: 'var(--serif)', fontSize: 14, fontWeight: 500, color: 'var(--ink)', lineHeight: 1.4 }}>
+                    <span style={{ flex: 1, fontFamily: 'var(--serif)', fontSize: 14.5, fontWeight: 500, color: 'var(--ink)', lineHeight: 1.45, textAlign: 'start' }}>
                       <MathText text={choice} dir={getDir(choice, room.force_rtl)} />
                     </span>
                   </div>
@@ -763,75 +762,83 @@ export default function PlayerGameView() {
             {/* Result card */}
             {revealedResult ? (
               <div style={{
+                borderRadius: 'var(--r-sm)',
                 border: revealedResult.didNotAnswer
                   ? '1px solid var(--rule)'
                   : revealedResult.is_correct
-                    ? '1px solid #22c55e'
+                    ? '1px solid var(--success)'
                     : '1px solid var(--alert)',
+                borderTop: `3px double ${revealedResult.didNotAnswer ? 'var(--rule-strong)' : revealedResult.is_correct ? 'var(--success)' : 'var(--alert)'}`,
                 background: revealedResult.didNotAnswer
                   ? 'var(--paper-2)'
                   : revealedResult.is_correct
-                    ? 'rgba(34,197,94,0.07)'
-                    : 'rgba(180,48,57,0.07)',
-                padding: '16px', textAlign: 'center',
+                    ? 'color-mix(in srgb, var(--success) 10%, var(--paper))'
+                    : 'color-mix(in srgb, var(--alert) 9%, var(--paper))',
+                padding: '18px 20px', textAlign: 'center',
               }}>
                 {revealedResult.didNotAnswer ? (
-                  <p className="ar" style={{ fontSize: 18, fontWeight: 700, color: 'var(--ink-3)', margin: 0 }}>انتهى الوقت!</p>
+                  <p className="ar" style={{ fontSize: 18, fontWeight: 700, color: 'var(--ink-3)', margin: 0, textAlign: 'center' }}>انتهى الوقت!</p>
                 ) : revealedResult.is_correct ? (
                   <>
-                    <p style={{ fontFamily: 'var(--serif)', fontSize: 22, fontWeight: 400, color: '#22c55e', margin: '0 0 4px' }}>Correct!</p>
+                    <p style={{ fontFamily: 'var(--serif)', fontSize: 26, fontWeight: 500, color: 'var(--success)', margin: '0 0 6px' }}>Correct!</p>
                     {revealedResult.points_earned > 0 ? (
-                      <p className="ar" style={{ fontSize: 13, color: '#22c55e', margin: 0 }}>عاش يا بطل، أخدت {revealedResult.points_earned} نقطة</p>
+                      <p className="ar" style={{ fontSize: 14, fontWeight: 600, color: 'var(--success)', margin: 0, textAlign: 'center' }}>عاش يا بطل، أخدت {revealedResult.points_earned} نقطة</p>
                     ) : (
-                      <p className="ar" style={{ fontSize: 12, color: 'var(--ink-3)', margin: 0 }}>إجابة صحيحة! لكن لم يحالفك الحظ في النقاط.</p>
+                      <p className="ar" style={{ fontSize: 13, color: 'var(--ink-2)', margin: 0, textAlign: 'center' }}>إجابة صحيحة! لكن لم يحالفك الحظ في النقاط.</p>
                     )}
                   </>
                 ) : (
                   <>
-                    <p style={{ fontFamily: 'var(--serif)', fontSize: 22, fontWeight: 400, color: 'var(--alert)', margin: '0 0 4px' }}>Wrong.</p>
-                    <p className="ar" style={{ fontSize: 13, color: 'var(--alert)', margin: 0 }}>غلط! معلش، ركز في اللى جاي</p>
+                    <p style={{ fontFamily: 'var(--serif)', fontSize: 26, fontWeight: 500, color: 'var(--alert)', margin: '0 0 6px' }}>Wrong.</p>
+                    <p className="ar" style={{ fontSize: 14, color: 'var(--alert)', margin: 0, textAlign: 'center' }}>غلط! معلش، ركز في اللي جاي</p>
                   </>
                 )}
               </div>
             ) : (
               <div style={{ textAlign: 'center', padding: '12px 0' }}>
-                <Loader2 size={18} style={{ color: 'var(--ink-3)', animation: 'spin 1s linear infinite', margin: '0 auto 6px' }} />
+                <Loader2 size={18} style={{ color: 'var(--ink-3)', animation: 'mr-spin 1s linear infinite', margin: '0 auto 6px' }} />
                 <p style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-4)', margin: 0 }}>جاري التحميل…</p>
               </div>
             )}
 
             {/* Honor Roll */}
             {revealedResult?.winners?.length > 0 && (
-              <div style={{ border: '1px solid var(--rule)' }}>
-                <div style={{ padding: '8px 14px', borderBottom: '1px solid var(--rule)', display: 'flex', alignItems: 'center', gap: 6 }}>
+              <div style={{ border: '1px solid var(--rule)', borderRadius: 'var(--r-sm)', overflow: 'hidden' }}>
+                <div style={{ padding: '9px 14px', borderBottom: '1px solid var(--rule)', background: 'var(--paper-2)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <span className="folio" style={{ letterSpacing: '0.18em' }}>QUESTION HONOR ROLL</span>
+                  <span className="folio" style={{ color: 'var(--ink-4)' }}>{revealedResult.winners.length}</span>
                 </div>
                 <div style={{ maxHeight: 180, overflowY: 'auto' }}>
-                  {revealedResult.winners.map(w => {
+                  {revealedResult.winners.map((w, idx) => {
                     const isMe = w.user_id === myId
+                    const rank = w.rank ?? idx + 1
                     return (
-                      <div key={w.user_id} style={{
-                        padding: '9px 14px', borderBottom: '1px solid var(--rule)',
+                      <div key={w.user_id || idx} style={{
+                        padding: '10px 14px', borderBottom: '1px solid var(--rule)',
                         display: 'flex', alignItems: 'center', gap: 10,
                         background: isMe ? 'var(--paper-2)' : 'var(--paper)',
                       }}>
                         <div style={{
-                          width: 22, height: 22, flexShrink: 0,
-                          background: w.rank === 1 ? 'var(--gold)' : w.rank === 2 ? 'var(--ink-3)' : 'var(--rule)',
+                          width: 24, height: 24, flexShrink: 0, borderRadius: 'var(--r-xs)',
+                          background: rank === 1 ? 'var(--gold)' : rank === 2 ? 'var(--ink-3)' : 'var(--paper-3)',
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
                           fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 700,
-                          color: w.rank <= 2 ? 'var(--paper)' : 'var(--ink)',
+                          color: rank <= 2 ? '#F4F1EA' : 'var(--ink)',
                         }}>
-                          {w.rank}
+                          {rank}
                         </div>
-                        <span style={{ fontFamily: 'var(--serif)', fontSize: 13, color: 'var(--ink)', flex: 1 }}>
+                        <span style={{ fontFamily: 'var(--arabic), var(--serif)', fontSize: 13.5, fontWeight: isMe ? 600 : 400, color: 'var(--ink)', flex: 1 }}>
                           {isMe ? 'أنا' : w.nickname}
                         </span>
-                        <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-4)', marginLeft: 'auto' }}>{w.time_ms}ms</span>
-                        <span style={{
-                          fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
-                          color: isMe ? 'var(--burgundy)' : 'var(--ink)', marginLeft: 6,
-                        }}>+{w.points}</span>
+                        {w.time_ms != null && (
+                          <span style={{ fontFamily: 'var(--mono)', fontSize: 10.5, color: 'var(--ink-3)' }}>{w.time_ms}ms</span>
+                        )}
+                        {w.points != null && (
+                          <span style={{
+                            fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 700,
+                            color: isMe ? 'var(--burgundy)' : 'var(--ink)',
+                          }}>+{w.points}</span>
+                        )}
                       </div>
                     )
                   })}
@@ -840,7 +847,7 @@ export default function PlayerGameView() {
             )}
 
             {revealedResult && (
-              <p className="ar" style={{ textAlign: 'center', fontSize: 11, color: 'var(--ink-4)' }}>في انتظار الهوست…</p>
+              <p className="ar" style={{ textAlign: 'center', fontSize: 12, color: 'var(--ink-3)' }}>في انتظار الهوست…</p>
             )}
           </div>
         )}

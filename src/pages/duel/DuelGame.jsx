@@ -510,13 +510,15 @@ export default function DuelGame({
     }
     const isCorrect   = i === correctReveal
     const wasMyChoice = i === myAnswer?.selected_choice
-    if (isCorrect) return { background: 'rgba(34,197,94,0.07)', border: '2px solid #22c55e', color: 'var(--ink)' }
-    if (wasMyChoice && !isCorrect) return { background: 'rgba(180,48,57,0.07)', border: '2px solid var(--alert)', color: 'var(--ink)' }
-    return { background: 'var(--paper)', color: 'var(--ink-4)', border: '1px solid var(--rule)', opacity: 0.25 }
+    if (isCorrect) return { background: 'color-mix(in srgb, var(--success) 10%, var(--paper))', border: '2px solid var(--success)', color: 'var(--ink)' }
+    if (wasMyChoice && !isCorrect) return { background: 'color-mix(in srgb, var(--alert) 10%, var(--paper))', border: '2px solid var(--alert)', color: 'var(--ink)' }
+    return { background: 'var(--paper)', color: 'var(--ink-4)', border: '1px solid var(--rule)', opacity: 0.3 }
   }
 
   function choiceLetterStyle(i) {
-    if (!isRevealing && !hasAnswered) return { border: '1px solid var(--rule)', color: 'var(--ink-3)', background: 'transparent' }
+    const accents = ['var(--choice-a)', 'var(--choice-b)', 'var(--choice-c)', 'var(--choice-d)']
+    const accent = accents[i] || 'var(--ink-3)'
+    if (!isRevealing && !hasAnswered) return { border: `1px solid ${accent}`, color: accent, background: `color-mix(in srgb, ${accent} 8%, transparent)` }
     if (!isRevealing && i === selectedChoice) return { border: '1px solid var(--paper-2)', color: 'var(--paper)', background: 'transparent' }
     if (awaitingResult) {
       if (i === selectedChoice) return { border: '1px solid var(--ink)', background: 'var(--ink)', color: 'var(--paper)' }
@@ -524,8 +526,8 @@ export default function DuelGame({
     }
     const isCorrect   = i === correctReveal
     const wasMyChoice = i === myAnswer?.selected_choice
-    if (isCorrect)   return { border: '1px solid #22c55e', background: '#22c55e', color: 'var(--paper)' }
-    if (wasMyChoice) return { border: '1px solid var(--alert)', background: 'var(--alert)', color: 'var(--paper)' }
+    if (isCorrect)   return { border: '1px solid var(--success)', background: 'var(--success)', color: '#F4F1EA' }
+    if (wasMyChoice) return { border: '1px solid var(--alert)', background: 'var(--alert)', color: '#F4F1EA' }
     return { border: '1px solid var(--rule)', color: 'var(--ink-4)', background: 'transparent' }
   }
 
@@ -575,21 +577,22 @@ export default function DuelGame({
 
       {/* ── Top bar: player pills + question counter + timer ──────────── */}
       <div style={{
-        padding: '12px 16px 10px',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8,
-        borderBottom: '1px solid var(--rule)',
+        padding: '12px 16px',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
+        borderBottom: '1px solid var(--rule)', background: 'var(--paper)',
       }}>
         <PlayerPill player={myPlayer} score={myPlayer?.score} align="right" />
 
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, flexShrink: 0 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span dir="ltr" style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-4)' }}>
-              {qi + 1}/{duel.total_questions}
-            </span>
-            <SoundToggle showPreviewBtn={true} />
-          </div>
+        <div style={{
+          display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, flexShrink: 0,
+          padding: '4px 12px', border: '1px solid var(--rule)', borderRadius: 'var(--r-sm)',
+          background: 'var(--paper-2)', minWidth: 68,
+        }}>
+          <span dir="ltr" style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-3)', letterSpacing: '0.06em' }}>
+            {qi + 1}/{duel.total_questions}
+          </span>
           <span style={{
-            fontFamily: 'var(--mono)', fontSize: isObserver ? 14 : 20, fontWeight: 700,
+            fontFamily: 'var(--mono)', fontSize: isObserver ? 14 : 20, fontWeight: 700, lineHeight: 1.1,
             color: isObserver ? 'var(--ink-4)' : timeLeftSec <= 5 ? 'var(--alert)' : 'var(--ink)',
           }}>
             {duel.status === 'revealing' ? '✓' : timeLeftSec}
@@ -610,7 +613,7 @@ export default function DuelGame({
 
       {duel.is_paused && (
         <div style={{
-          background: 'rgba(176,137,68,0.15)', borderBottom: '1px solid var(--gold)',
+          background: 'color-mix(in srgb, var(--gold) 12%, var(--paper))', borderBottom: '1px solid var(--gold)',
           padding: '8px 16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
         }}>
           <span style={{ fontSize: 14 }}>⏸</span>
@@ -621,47 +624,48 @@ export default function DuelGame({
       )}
 
       {/* ── Question + choices ────────────────────────────────────────── */}
-      <div dir={duel.force_rtl ? 'rtl' : 'ltr'} style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '16px', gap: 12, overflowY: 'auto' }}>
+      <div dir={duel.force_rtl ? 'rtl' : 'ltr'} style={{
+        flex: 1, display: 'flex', flexDirection: 'column',
+        width: '100%', maxWidth: 700, margin: '0 auto',
+        padding: '18px 16px 104px', gap: 14, overflowY: 'auto',
+      }}>
 
         {/* Question card */}
         <div style={{
-          border: '1px solid var(--rule)', borderBottomWidth: 2, borderBottomColor: 'var(--ink)',
-          padding: '16px', background: 'var(--paper)',
+          border: '1px solid var(--rule)', borderBottom: '2px solid var(--ink)',
+          borderRadius: 'var(--r-sm)', padding: 'clamp(16px, 3vw, 22px)',
+          background: 'var(--paper)', boxShadow: 'var(--shadow-1)',
         }}>
-          <p dir={duel.force_rtl ? 'rtl' : 'auto'} style={{ fontFamily: 'var(--serif)', fontSize: 17, fontWeight: 500, color: 'var(--ink)', margin: 0, lineHeight: 1.55, textAlign: 'center' }}>
+          <p dir={duel.force_rtl ? 'rtl' : 'auto'} style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(16px, 2.6vw, 19px)', fontWeight: 500, color: 'var(--ink)', margin: 0, lineHeight: 1.6, textAlign: 'start' }}>
             <MathText text={question?.question} dir={duel.force_rtl ? 'rtl' : 'auto'} />
           </p>
           {question?.image_url && (
-            <img src={question.image_url} alt="question" style={{ marginTop: 12, width: '100%', maxHeight: 200, objectFit: 'contain', border: '1px solid var(--rule)' }} />
+            <img src={question.image_url} alt="question" style={{ marginTop: 14, width: '100%', maxHeight: 210, objectFit: 'contain', border: '1px solid var(--rule)', borderRadius: 'var(--r-xs)', background: 'var(--paper-2)' }} />
           )}
         </div>
 
         {/* Reveal mini-result */}
         {isRevealing && (
           <div style={{
-            border: '1px solid var(--rule)', padding: '10px 16px',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 28,
+            border: '1px solid var(--rule)', borderRadius: 'var(--r-sm)', padding: '12px 16px',
+            background: 'var(--paper-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 32,
           }}>
             {[
               { label: 'أنت', answer: myAnswer },
               { label: 'خصمك', answer: opponentAnswer },
             ].map(({ label, answer }, idx) => (
               <div key={idx} style={{ textAlign: 'center' }}>
-                <p className="ar" style={{ fontSize: 10, color: 'var(--ink-4)', margin: '0 0 4px' }}>{label}</p>
+                <p className="ar" style={{ fontSize: 11, color: 'var(--ink-3)', margin: '0 0 4px', textAlign: 'center' }}>{label}</p>
                 {answer ? (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                    <span style={{ fontFamily: 'var(--mono)', fontSize: 14, fontWeight: 700, color: answer.is_correct ? '#22c55e' : 'var(--alert)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 5, justifyContent: 'center' }}>
+                    <span style={{ fontFamily: 'var(--mono)', fontSize: 14, fontWeight: 700, color: answer.is_correct ? 'var(--success)' : 'var(--alert)' }}>
                       {answer.is_correct ? '✓' : '✗'}
                     </span>
                     {answer.is_correct && answer.points_earned != null && (
-                      <span style={{ fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700, color: answer.points_earned === 1 ? 'var(--gold)' : '#22c55e' }}>
+                      <span style={{ fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700, color: answer.points_earned === 1 ? 'var(--gold)' : 'var(--success)' }}>
                         +{answer.points_earned}
                       </span>
                     )}
-                    {/* The same source as the speed note above the question, or
-                        the two of them disagree on the same screen: the server
-                        measures both players off one clock, each tab only its
-                        own stopwatch. */}
                     {reactionOf(answer) != null && (
                       <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-4)' }}>
                         {reactionOf(answer)}ms
@@ -677,29 +681,30 @@ export default function DuelGame({
         )}
 
         {/* Choices */}
-        <div dir={duel.force_rtl ? 'rtl' : 'ltr'} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div dir={duel.force_rtl ? 'rtl' : 'ltr'} className="mr-choice-grid">
           {(question?.choices || []).map((choice, i) => (
             <button
               key={i}
               onClick={() => submitAnswer(i)}
               disabled={hasAnswered || isRevealing}
               style={{
-                width: '100%', display: 'flex', alignItems: 'center', gap: 12,
-                padding: '13px 14px', transition: 'opacity 150ms',
+                width: '100%', minHeight: 54, display: 'flex', alignItems: 'center', gap: 12,
+                padding: '13px 14px', borderRadius: 'var(--r-sm)',
+                transition: 'background 140ms var(--ease-out), opacity 150ms, border-color 140ms',
                 ...choiceStyle(i),
               }}
             >
               <span style={{
-                width: 26, height: 26, flexShrink: 0,
+                width: 28, height: 28, flexShrink: 0, borderRadius: 'var(--r-xs)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 700,
+                fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
                 ...choiceLetterStyle(i),
               }}>
                 {!awaitingResult && isRevealing && i === correctReveal ? '✓' :
                  !awaitingResult && isRevealing && i === myAnswer?.selected_choice && i !== correctReveal ? '✗' :
                  String.fromCharCode(65 + i)}
               </span>
-              <span dir={duel.force_rtl ? 'rtl' : 'auto'} style={{ flex: 1, fontFamily: 'var(--serif)', fontSize: 15, fontWeight: 500, lineHeight: 1.4, textAlign: 'right' }}>
+              <span dir={duel.force_rtl ? 'rtl' : 'auto'} style={{ flex: 1, fontFamily: 'var(--serif)', fontSize: 14.5, fontWeight: 500, lineHeight: 1.45, textAlign: 'start' }}>
                 <MathText text={choice} dir={duel.force_rtl ? 'rtl' : 'auto'} />
               </span>
             </button>
@@ -708,7 +713,7 @@ export default function DuelGame({
 
         {/* The server is resolving the answer */}
         {awaitingResult && (
-          <div style={{ textAlign: 'center', marginTop: 14 }}>
+          <div style={{ textAlign: 'center', marginTop: 10 }}>
             <span className="ar" style={{ fontFamily: 'var(--arabic)', fontSize: 13, color: 'var(--ink-3)' }}>
               بيتم التحقق من الإجابة…
             </span>
@@ -719,49 +724,50 @@ export default function DuelGame({
         {hasAnswered && !isRevealing && (
           <div style={{ textAlign: 'center', padding: '6px 0', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
             <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--burgundy)', animation: 'mr-dot-pulse 1.6s ease-in-out infinite' }} />
-            <span className="ar" style={{ fontSize: 12, color: 'var(--ink-3)' }}>في انتظار الخصم…</span>
-            <style>{`@keyframes mr-dot-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.3;transform:scale(0.6)} }`}</style>
+            <span className="ar" style={{ fontSize: 12.5, color: 'var(--ink-3)' }}>في انتظار الخصم…</span>
           </div>
         )}
       </div>
 
-      {/* ── Exit / surrender bar ─────────────────────────────────────── */}
+      {/* ── Exit / surrender + sound bar ───────────────────────────────── */}
       {!isObserver && (
         <div style={{
-          borderTop: '1px solid var(--rule)', padding: '10px 20px',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20,
+          borderTop: '1px solid var(--rule)', padding: '10px 16px',
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
+          background: 'var(--paper)',
         }}>
-          {duelPath === 'duels' && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            {duelPath === 'duels' && (
+              <button
+                onClick={() => setConfirmAction('surrender')}
+                disabled={actionLoading}
+                style={{
+                  background: 'none', border: 'none', cursor: 'pointer',
+                  display: 'flex', alignItems: 'center', gap: 5,
+                  fontFamily: 'var(--arabic)', fontSize: 12, fontWeight: 500,
+                  color: 'var(--ink-3)', opacity: actionLoading ? 0.4 : 1, minHeight: 36,
+                }}
+              >
+                <Flag size={13} />
+                استسلام
+              </button>
+            )}
+            {duelPath === 'duels' && <div style={{ width: 1, height: 14, background: 'var(--rule)' }} />}
             <button
-              onClick={() => setConfirmAction('surrender')}
+              onClick={() => setConfirmAction('forfeit')}
               disabled={actionLoading}
               style={{
                 background: 'none', border: 'none', cursor: 'pointer',
                 display: 'flex', alignItems: 'center', gap: 5,
-                fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: '0.08em',
-                textTransform: 'uppercase', color: 'var(--ink-4)',
-                opacity: actionLoading ? 0.4 : 1,
+                fontFamily: 'var(--arabic)', fontSize: 12, fontWeight: 500,
+                color: 'var(--ink-3)', opacity: actionLoading ? 0.4 : 1, minHeight: 36,
               }}
             >
-              <Flag size={11} />
-              استسلام
+              <LogOut size={13} />
+              الخروج
             </button>
-          )}
-          {duelPath === 'duels' && <div style={{ width: 1, height: 14, background: 'var(--rule)' }} />}
-          <button
-            onClick={() => setConfirmAction('forfeit')}
-            disabled={actionLoading}
-            style={{
-              background: 'none', border: 'none', cursor: 'pointer',
-              display: 'flex', alignItems: 'center', gap: 5,
-              fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: '0.08em',
-              textTransform: 'uppercase', color: 'var(--ink-4)',
-              opacity: actionLoading ? 0.4 : 1,
-            }}
-          >
-            <LogOut size={11} />
-            الخروج
-          </button>
+          </div>
+          <SoundToggle showPreviewBtn={true} />
         </div>
       )}
 

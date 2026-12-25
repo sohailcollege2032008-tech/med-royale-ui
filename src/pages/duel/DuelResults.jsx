@@ -22,21 +22,23 @@ function ReviewModal({ duel, uid, onClose }) {
   const opponentUid = playerUids.find(p => p !== uid)
 
   return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 50, display: 'flex', flexDirection: 'column' }}>
-      <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.5)' }} onClick={onClose} />
+    <div style={{ position: 'fixed', inset: 0, zIndex: 50, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center' }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'rgba(20,18,14,0.55)', backdropFilter: 'blur(3px)' }} onClick={onClose} />
       <div style={{
-        position: 'relative', marginTop: 40,
+        position: 'relative', width: '100%', maxWidth: 680,
         background: 'var(--paper)', borderTop: '3px double var(--rule-strong)',
-        display: 'flex', flexDirection: 'column', maxHeight: '92vh',
+        borderLeft: '1px solid var(--rule)', borderRight: '1px solid var(--rule)',
+        display: 'flex', flexDirection: 'column', maxHeight: '90svh',
+        boxShadow: 'var(--shadow-3)',
       }}>
         {/* Header */}
         <div style={{
-          padding: '14px 20px', borderBottom: '1px solid var(--rule)',
+          padding: '14px 20px', borderBottom: '1px solid var(--rule)', background: 'var(--paper-2)',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0,
         }}>
           <span className="folio" style={{ letterSpacing: '0.2em' }}>ANSWER REVIEW</span>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--ink-3)', display: 'flex', alignItems: 'center' }}>
-            <X size={18} />
+          <button onClick={onClose} aria-label="إغلاق" style={{ background: 'none', border: '1px solid var(--rule)', borderRadius: 'var(--r-xs)', cursor: 'pointer', color: 'var(--ink-2)', width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <X size={16} />
           </button>
         </div>
 
@@ -53,56 +55,58 @@ function ReviewModal({ duel, uid, onClose }) {
 
             return (
               <div key={qi} style={{
-                border: '1px solid var(--rule)', marginBottom: 14,
-                background: 'var(--paper)',
+                border: '1px solid var(--rule)', borderRadius: 'var(--r-sm)', marginBottom: 14,
+                background: 'var(--paper)', overflow: 'hidden',
               }}>
                 {/* Question header */}
                 <div style={{
-                  padding: '10px 14px', borderBottom: '1px solid var(--rule)',
+                  padding: '12px 14px', borderBottom: '1px solid var(--rule)',
                   display: 'flex', gap: 10, alignItems: 'flex-start',
                 }}>
                   <span style={{
-                    minWidth: 22, height: 22, border: '1px solid var(--rule)',
+                    minWidth: 24, height: 24, border: '1px solid var(--rule)', borderRadius: 'var(--r-xs)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-3)',
+                    fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-3)', background: 'var(--paper-2)',
                   }}>{qi + 1}</span>
-                  <p dir={duel.force_rtl ? 'rtl' : 'auto'} style={{ fontFamily: 'var(--serif)', fontSize: 14, color: 'var(--ink)', margin: 0, lineHeight: 1.5, flex: 1 }}>
+                  <p dir={duel.force_rtl ? 'rtl' : 'auto'} style={{ fontFamily: 'var(--serif)', fontSize: 14.5, color: 'var(--ink)', margin: 0, lineHeight: 1.5, flex: 1 }}>
                     <MathText text={question.question} dir={duel.force_rtl ? 'rtl' : 'auto'} />
                   </p>
                 </div>
 
                 {/* Correct answer */}
                 <div style={{
-                  padding: '8px 14px', borderBottom: '1px solid var(--rule)',
-                  background: 'rgba(34,197,94,0.06)',
+                  padding: '9px 14px', borderBottom: '1px solid var(--rule)',
+                  background: 'color-mix(in srgb, var(--success) 8%, var(--paper))',
                   display: 'flex', alignItems: 'center', gap: 8,
                 }}>
-                  <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: '#22c55e', fontWeight: 700 }}>✓</span>
-                  <span dir={duel.force_rtl ? 'rtl' : 'auto'} style={{ fontFamily: 'var(--serif)', fontSize: 13, color: 'var(--ink)', flex: 1 }}>
+                  <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--success)', fontWeight: 700 }}>✓</span>
+                  <span dir={duel.force_rtl ? 'rtl' : 'auto'} style={{ fontFamily: 'var(--serif)', fontSize: 13.5, color: 'var(--ink)', flex: 1 }}>
                     <MathText text={correctChoice} dir={duel.force_rtl ? 'rtl' : 'auto'} />
                   </span>
-                  <span className="folio" style={{ color: '#22c55e', letterSpacing: '0.12em', fontSize: 9 }}>CORRECT</span>
+                  <span className="folio" style={{ color: 'var(--success)', letterSpacing: '0.12em', fontSize: 9 }}>CORRECT</span>
                 </div>
 
                 {/* My answer vs opponent */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', borderBottom: 'none' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
                   {[
                     { label: 'أنت', answer: myAnswer },
                     { label: 'خصمك', answer: opponentAnswer },
                   ].map(({ label, answer }, idx) => (
                     <div key={idx} style={{ padding: '10px 14px', borderRight: idx === 0 ? '1px solid var(--rule)' : 'none' }}>
-                      <p className="ar" style={{ fontSize: 11, color: 'var(--ink-4)', margin: '0 0 6px' }}>{label}</p>
+                      <p className="ar" style={{ fontSize: 11, color: 'var(--ink-3)', margin: '0 0 6px' }}>{label}</p>
                       {answer ? (
                         <div style={{
-                          padding: '7px 10px',
-                          border: `1px solid ${answer.is_correct ? '#22c55e' : 'var(--alert)'}`,
-                          background: answer.is_correct ? 'rgba(34,197,94,0.05)' : 'rgba(180,48,57,0.05)',
+                          padding: '8px 10px', borderRadius: 'var(--r-xs)',
+                          border: `1px solid ${answer.is_correct ? 'var(--success)' : 'var(--alert)'}`,
+                          background: answer.is_correct
+                            ? 'color-mix(in srgb, var(--success) 7%, var(--paper))'
+                            : 'color-mix(in srgb, var(--alert) 7%, var(--paper))',
                         }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 3 }}>
-                            <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: answer.is_correct ? '#22c55e' : 'var(--alert)', fontWeight: 700 }}>
+                            <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: answer.is_correct ? 'var(--success)' : 'var(--alert)', fontWeight: 700 }}>
                               {answer.is_correct ? '✓' : '✗'}
                             </span>
-                            <span dir={duel.force_rtl ? 'rtl' : 'auto'} style={{ fontFamily: 'var(--serif)', fontSize: 12, color: 'var(--ink)' }}>
+                            <span dir={duel.force_rtl ? 'rtl' : 'auto'} style={{ fontFamily: 'var(--serif)', fontSize: 12.5, color: 'var(--ink)' }}>
                               <MathText text={question.choices?.[answer.selected_choice] ?? '—'} dir={duel.force_rtl ? 'rtl' : 'auto'} />
                             </span>
                           </div>
@@ -111,7 +115,7 @@ function ReviewModal({ duel, uid, onClose }) {
                           </span>
                         </div>
                       ) : (
-                        <div style={{ padding: '7px 10px', border: '1px solid var(--rule)', background: 'var(--paper-2)' }}>
+                        <div style={{ padding: '8px 10px', borderRadius: 'var(--r-xs)', border: '1px solid var(--rule)', background: 'var(--paper-2)' }}>
                           <span className="ar" style={{ fontSize: 12, color: 'var(--ink-4)' }}>لم يجب</span>
                         </div>
                       )}

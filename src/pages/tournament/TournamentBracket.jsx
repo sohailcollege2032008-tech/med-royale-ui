@@ -204,8 +204,9 @@ export default function TournamentBracket() {
     if (!bracketRef.current || exporting) return
     setExporting(true)
     try {
+      const paperBg = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim() || '#F4F1EA'
       const canvas = await html2canvas(bracketRef.current, {
-        backgroundColor: '#0A0E1A',
+        backgroundColor: paperBg,
         scale: 2,
         useCORS: true,
         logging: false,

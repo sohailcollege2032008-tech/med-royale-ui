@@ -81,40 +81,39 @@ export default function HostDashboard() {
     <div className="paper-grain" style={{ minHeight: '100svh', background: 'var(--paper)', color: 'var(--ink)', padding: '0 0 60px' }}>
 
       {/* ── Masthead ───────────────────────────────────────────────────── */}
-      <header style={{
-        borderBottom: '3px double var(--rule-strong)', padding: '13px 24px',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16,
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <svg width={28} height={28} viewBox="0 0 100 100" fill="none" aria-label="Med Royale">
+      <header className="mr-masthead" style={{ flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+          <svg width={30} height={30} viewBox="0 0 100 100" fill="none" aria-label="Med Royale" style={{ flexShrink: 0 }}>
             <circle cx="50" cy="50" r="46" stroke="var(--ink)" strokeWidth="1.5" />
             <circle cx="50" cy="50" r="40" stroke="var(--ink)" strokeWidth="0.75" opacity="0.4" />
             <text x="50" y="50" textAnchor="middle" dominantBaseline="central"
               fontFamily="Fraunces, Georgia, serif" fontSize="28" fontWeight="500" fill="var(--ink)">MR</text>
           </svg>
-          <div>
-            <p style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-4)', marginBottom: 1 }}>MED ROYALE</p>
-            <p style={{ fontFamily: 'var(--serif)', fontSize: 18, fontWeight: 400, color: 'var(--ink)', lineHeight: 1 }}>Host Dashboard</p>
+          <div style={{ minWidth: 0 }}>
+            <p className="folio" style={{ fontSize: 9, letterSpacing: '0.16em', color: 'var(--ink-4)', margin: 0 }}>MED ROYALE</p>
+            <p style={{ fontFamily: 'var(--serif)', fontSize: 18, fontWeight: 500, color: 'var(--ink)', lineHeight: 1.1, margin: 0, whiteSpace: 'nowrap' }}>Host Dashboard</p>
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           {/* Bell */}
           <div style={{ position: 'relative' }}>
             <button
               onClick={() => { setShowNotifications(v => !v); if (!showNotifications) markAllRead() }}
+              aria-label="الإشعارات"
               style={{
-                position: 'relative', background: 'none',
-                border: '1px solid var(--rule)', padding: '6px 8px', cursor: 'pointer',
-                color: 'var(--ink-3)', display: 'flex', alignItems: 'center',
+                position: 'relative', background: 'var(--paper-2)',
+                border: '1px solid var(--rule)', borderRadius: 'var(--r-sm)',
+                width: 36, height: 36, cursor: 'pointer',
+                color: 'var(--ink-2)', display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}
             >
-              <Bell size={14} />
+              <Bell size={15} />
               {unreadCount > 0 && (
                 <span style={{
                   position: 'absolute', top: -5, right: -5,
-                  width: 16, height: 16, borderRadius: '50%',
-                  background: 'var(--burgundy)', color: 'var(--paper)',
+                  minWidth: 16, height: 16, padding: '0 4px', borderRadius: '50%',
+                  background: 'var(--burgundy)', color: '#F4F1EA',
                   fontSize: 9, fontFamily: 'var(--mono)', fontWeight: 700,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}>{unreadCount}</span>
@@ -125,23 +124,23 @@ export default function HostDashboard() {
               <>
                 <div className="fixed inset-0 z-[49998]" onClick={() => setShowNotifications(false)} />
                 <div style={{
-                  position: 'fixed', top: 64, right: 20, width: 300, zIndex: 49999,
-                  background: 'var(--paper)', border: '1px solid var(--rule)',
-                  borderTop: '3px double var(--rule-strong)', boxShadow: 'var(--shadow-3)',
+                  position: 'fixed', top: 64, right: 16, width: 'min(320px, calc(100vw - 24px))', zIndex: 49999,
+                  background: 'var(--paper)', border: '1px solid var(--rule-strong)',
+                  borderTop: '3px double var(--rule-strong)', borderRadius: 'var(--r-sm)', boxShadow: 'var(--shadow-3)',
                 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', borderBottom: '1px solid var(--rule)' }}>
-                    <button onClick={() => setShowNotifications(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--ink-3)', display: 'flex' }}>
-                      <X size={13} />
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', borderBottom: '1px solid var(--rule)', background: 'var(--paper-2)' }}>
+                    <button onClick={() => setShowNotifications(false)} aria-label="إغلاق" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--ink-3)', display: 'flex', padding: 4 }}>
+                      <X size={14} />
                     </button>
                     <span className="folio">الإشعارات</span>
                   </div>
-                  <div style={{ maxHeight: '70vh', overflowY: 'auto' }}>
+                  <div style={{ maxHeight: '70svh', overflowY: 'auto' }}>
                     {notifications.length === 0 ? (
                       <p className="ar" style={{ color: 'var(--ink-4)', fontSize: 13, textAlign: 'center', padding: '28px 16px' }}>لا توجد إشعارات</p>
                     ) : notifications.map(n => (
                       <div key={n.id} style={{
                         padding: '12px 14px', borderBottom: '1px solid var(--rule)',
-                        background: !n.read ? 'rgba(156,59,46,0.04)' : 'transparent',
+                        background: !n.read ? 'color-mix(in srgb, var(--burgundy) 5%, var(--paper))' : 'transparent',
                       }}>
                         {n.type === 'game_finished' && (
                           <div dir="rtl" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -171,12 +170,12 @@ export default function HostDashboard() {
                     ))}
                   </div>
                   {notifications.length > 0 && (
-                    <div style={{ padding: '10px 14px', borderTop: '1px solid var(--rule)', display: 'flex', justifyContent: 'flex-end' }}>
+                    <div style={{ padding: '10px 14px', borderTop: '1px solid var(--rule)', background: 'var(--paper-2)', display: 'flex', justifyContent: 'flex-end' }}>
                       <button onClick={markAllRead} className="ar" style={{
                         display: 'flex', alignItems: 'center', gap: 6, background: 'none', border: 'none',
-                        cursor: 'pointer', fontSize: 11, color: 'var(--ink-3)', fontFamily: 'var(--arabic)',
+                        cursor: 'pointer', fontSize: 11.5, color: 'var(--ink-2)', fontFamily: 'var(--arabic)',
                       }}>
-                        <CheckCheck size={11} /> تحديد الكل كمقروء
+                        <CheckCheck size={12} /> تحديد الكل كمقروء
                       </button>
                     </div>
                   )}
@@ -186,59 +185,49 @@ export default function HostDashboard() {
             )}
           </div>
 
-          <Link to="/player/decks" style={{
-            padding: '6px 14px', border: '1px solid var(--rule)', background: 'none',
-            fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: '0.1em',
-            textTransform: 'uppercase', color: 'var(--ink-3)', textDecoration: 'none',
-          }}>DECKS</Link>
+          <Link to="/player/decks" className="btn btn-soft btn-sm" style={{ fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: '0.1em' }}>DECKS</Link>
 
-          <button onClick={handleSignOut} style={{
-            padding: '6px 14px', border: '1px solid var(--alert)', background: 'none',
+          <button onClick={handleSignOut} className="btn btn-sm" style={{
+            borderColor: 'var(--alert)', background: 'transparent', color: 'var(--alert)',
             fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: '0.1em',
-            textTransform: 'uppercase', color: 'var(--alert)', cursor: 'pointer',
           }}>SIGN OUT</button>
         </div>
       </header>
 
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '32px 24px 0' }}>
+      <div className="mr-container" style={{ paddingTop: 28 }}>
 
         {/* ── Active game rejoin banner ─────────────────────────────────── */}
         {activeRoom && (
           <div style={{
-            border: '1px solid var(--navy)', borderBottomWidth: 3,
-            padding: '16px 20px', marginBottom: 20,
-            background: 'rgba(45,62,92,0.05)',
-            display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16,
+            border: '1px solid var(--navy)', borderLeft: '4px solid var(--navy)',
+            borderRadius: 'var(--r-sm)', padding: '16px 18px', marginBottom: 16,
+            background: 'color-mix(in srgb, var(--navy) 6%, var(--paper))',
+            display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12,
           }}>
-            <div style={{ minWidth: 0 }}>
+            <div style={{ minWidth: 0, flex: '1 1 200px' }}>
               <p className="folio" style={{ fontSize: 9, color: 'var(--navy)', marginBottom: 4 }}>ACTIVE GAME ROOM</p>
-              <h3 className="ar" style={{ fontFamily: 'var(--serif)', fontSize: 20, fontWeight: 400, color: 'var(--ink)', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <h3 className="ar" style={{ fontFamily: 'var(--serif)', fontSize: 19, fontWeight: 500, color: 'var(--ink)', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {activeRoom.title}
               </h3>
               <p style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--ink-3)', marginTop: 3 }}>
-                CODE: <strong style={{ color: 'var(--navy)', letterSpacing: '0.18em' }}>{activeRoom.code}</strong>
+                CODE: <strong style={{ color: 'var(--navy)', letterSpacing: '0.16em' }}>{activeRoom.code}</strong>
               </p>
             </div>
-            <Link to={`/host/game/${activeRoom.code}`} style={{
-              flexShrink: 0, padding: '10px 20px',
-              background: 'var(--ink)', color: 'var(--paper)',
-              fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: '0.1em',
-              textTransform: 'uppercase', textDecoration: 'none', border: 'none',
-            }}>REJOIN →</Link>
+            <Link to={`/host/game/${activeRoom.code}`} className="btn btn-solid btn-sm" style={{ fontFamily: 'var(--mono)', fontSize: 10.5, letterSpacing: '0.1em' }}>REJOIN →</Link>
           </div>
         )}
 
         {/* ── Active tournament banner ──────────────────────────────────── */}
         {activeTournaments.length > 1 && (
           <div style={{
-            border: '1px solid var(--alert)', borderBottomWidth: 3,
-            padding: '12px 20px', marginBottom: 12,
-            background: 'color-mix(in srgb, var(--alert) 6%, transparent)',
+            border: '1px solid var(--alert)', borderLeft: '4px solid var(--alert)',
+            borderRadius: 'var(--r-sm)', padding: '12px 16px', marginBottom: 12,
+            background: 'color-mix(in srgb, var(--alert) 6%, var(--paper))',
           }}>
             <p className="folio" style={{ fontSize: 9, color: 'var(--alert)', marginBottom: 4 }}>
               {activeTournaments.length} TOURNAMENTS RUNNING
             </p>
-            <p className="ar" style={{ fontFamily: 'var(--sans)', fontSize: 13, color: 'var(--ink-2)', margin: 0, lineHeight: 1.6 }}>
+            <p className="ar" style={{ fontFamily: 'var(--arabic)', fontSize: 13, color: 'var(--ink-2)', margin: 0, lineHeight: 1.6 }}>
               في أكثر من بطولة شغالة في نفس الوقت — اللاعبون ممكن يدخلوا واحدة وأنت في التانية.
               أنهِ البطولات القديمة قبل ما تبدأ بطولة جديدة.
             </p>
@@ -261,17 +250,17 @@ export default function HostDashboard() {
 
           return (
             <div key={t.id} style={{
-              border: `1px solid ${statusLabel.color}`, borderBottomWidth: 3,
-              padding: '16px 20px', marginBottom: 20,
-              background: `color-mix(in srgb, ${statusLabel.color} 5%, transparent)`,
-              display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16,
+              border: `1px solid ${statusLabel.color}`, borderLeft: `4px solid ${statusLabel.color}`,
+              borderRadius: 'var(--r-sm)', padding: '16px 18px', marginBottom: 16,
+              background: `color-mix(in srgb, ${statusLabel.color} 6%, var(--paper))`,
+              display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12,
             }}>
-              <div style={{ minWidth: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+              <div style={{ minWidth: 0, flex: '1 1 200px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                   <Swords size={12} style={{ color: statusLabel.color, flexShrink: 0 }} />
                   <p className="folio" style={{ fontSize: 9, color: statusLabel.color }}>{statusLabel.text}</p>
                 </div>
-                <h3 className="ar" style={{ fontFamily: 'var(--serif)', fontSize: 18, fontWeight: 400, color: 'var(--ink)', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <h3 className="ar" style={{ fontFamily: 'var(--serif)', fontSize: 18, fontWeight: 500, color: 'var(--ink)', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {t.title}
                 </h3>
                 {t.code && (
@@ -280,12 +269,7 @@ export default function HostDashboard() {
                   </p>
                 )}
               </div>
-              <Link to={url} style={{
-                flexShrink: 0, padding: '10px 20px',
-                background: 'var(--ink)', color: 'var(--paper)',
-                fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: '0.1em',
-                textTransform: 'uppercase', textDecoration: 'none',
-              }}>متابعة →</Link>
+              <Link to={url} className="btn btn-solid btn-sm ar" style={{ fontFamily: 'var(--arabic)' }}>متابعة →</Link>
             </div>
           )
         })}
@@ -293,55 +277,38 @@ export default function HostDashboard() {
         <AgentLinksPanel />
 
         {/* ── Question Banks ────────────────────────────────────────────── */}
-        <div style={{ border: '1px solid var(--rule)', borderBottomWidth: 3 }}>
+        <div style={{ border: '1px solid var(--rule)', borderTop: '2px solid var(--rule-strong)', borderRadius: 'var(--r-sm)', overflow: 'hidden', background: 'var(--paper)' }}>
 
-          {/* Section header */}
-          <div style={{
-            borderBottom: '1px solid var(--rule)', padding: '20px 20px',
-            display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16,
-          }}>
-            <h2 style={{ fontFamily: 'var(--serif)', fontWeight: 400, fontSize: 24, color: 'var(--ink)', margin: 0 }}>
-              Question Banks
-            </h2>
-            <div style={{ display: 'flex', gap: 12 }}>
-              <button onClick={() => navigate('/tournament/create')} style={{
-                padding: '14px 28px', border: '2px solid var(--gold)',
-                background: 'color-mix(in srgb, var(--gold) 12%, var(--paper))', cursor: 'pointer',
-                fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 700, letterSpacing: '0.15em',
-                textTransform: 'uppercase', color: 'var(--gold)',
-                transition: 'all 140ms', position: 'relative', overflow: 'hidden',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.background = 'color-mix(in srgb, var(--gold) 22%, var(--paper))'
-                e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--gold) 120%, var(--gold))'
-                e.currentTarget.style.transform = 'translateY(-2px)'
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.background = 'color-mix(in srgb, var(--gold) 12%, var(--paper))'
-                e.currentTarget.style.borderColor = 'var(--gold)'
-                e.currentTarget.style.transform = 'translateY(0)'
-              }}>
-                🏆 CREATE TOURNAMENT
+          {/* Section header — responsive wrap prevents mobile overflow */}
+          <div className="mr-host-header" style={{ borderBottom: '1px solid var(--rule)', padding: '18px 20px', background: 'var(--paper-2)' }}>
+            <div>
+              <p className="folio" style={{ fontSize: 9, color: 'var(--burgundy)', marginBottom: 3 }}>LIBRARY</p>
+              <h2 style={{ fontFamily: 'var(--serif)', fontWeight: 500, fontSize: 24, color: 'var(--ink)', margin: 0 }}>
+                Question Banks
+              </h2>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+              <button
+                onClick={() => navigate('/tournament/create')}
+                className="btn btn-sm"
+                style={{
+                  borderColor: 'var(--gold)',
+                  background: 'color-mix(in srgb, var(--gold) 12%, var(--paper))',
+                  color: 'var(--gold)',
+                  fontFamily: 'var(--mono)', fontSize: 10.5, fontWeight: 700, letterSpacing: '0.08em',
+                  flex: '1 1 auto',
+                }}
+              >
+                <Trophy size={13} /> CREATE TOURNAMENT
               </button>
-              <button onClick={() => setShowUpload(true)} style={{
-                padding: '14px 32px', border: 'none',
-                background: 'var(--ink)', borderBottom: '4px solid color-mix(in srgb, var(--ink) 60%, black)',
-                cursor: 'pointer',
-                fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 700, letterSpacing: '0.15em',
-                textTransform: 'uppercase', color: 'var(--paper)',
-                transition: 'filter 140ms, transform 80ms',
-                boxShadow: 'var(--shadow-2)',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.filter = 'brightness(1.15)'
-                e.currentTarget.style.transform = 'translateY(-2px)'
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.filter = 'brightness(1)'
-                e.currentTarget.style.transform = 'translateY(0)'
-              }}
-              onMouseDown={e => e.currentTarget.style.transform = 'translateY(0px)'}
-              onMouseUp={e => e.currentTarget.style.transform = 'translateY(-2px)'}>
+              <button
+                onClick={() => setShowUpload(true)}
+                className="btn btn-solid btn-sm"
+                style={{
+                  fontFamily: 'var(--mono)', fontSize: 10.5, fontWeight: 700, letterSpacing: '0.08em',
+                  flex: '1 1 auto',
+                }}
+              >
                 ⬆ UPLOAD BANK
               </button>
             </div>
@@ -353,98 +320,86 @@ export default function HostDashboard() {
               LOADING…
             </div>
           ) : banks.length === 0 ? (
-            <div style={{ padding: '64px 20px', textAlign: 'center' }}>
-              <p style={{ fontFamily: 'var(--serif)', fontWeight: 400, fontSize: 28, color: 'var(--ink)', marginBottom: 10 }}>
+            <div style={{ padding: '56px 20px', textAlign: 'center' }}>
+              <p style={{ fontFamily: 'var(--serif)', fontWeight: 400, fontSize: 26, color: 'var(--ink)', marginBottom: 8 }}>
                 No banks yet.
               </p>
-              <p className="ar" style={{ fontSize: 14, color: 'var(--ink-4)', marginBottom: 24 }}>ارفع ملف JSON أو استخدم الذكاء الاصطناعي لاستخراج الأسئلة</p>
-              <button onClick={() => setShowUpload(true)} style={{
-                padding: '10px 24px', border: '1px solid var(--ink)', background: 'var(--ink)',
-                color: 'var(--paper)', fontFamily: 'var(--mono)', fontSize: 10,
-                letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer',
-              }}>+ UPLOAD FIRST BANK</button>
+              <p className="ar" style={{ fontSize: 14, color: 'var(--ink-3)', marginBottom: 20, textAlign: 'center' }}>
+                ارفع ملف JSON أو استخدم الذكاء الاصطناعي لاستخراج الأسئلة
+              </p>
+              <button onClick={() => setShowUpload(true)} className="btn btn-solid btn-sm" style={{ fontFamily: 'var(--mono)', fontSize: 10.5, letterSpacing: '0.1em' }}>
+                + UPLOAD FIRST BANK
+              </button>
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))' }}>
               {banks.map((bank) => (
                 <div key={bank.id} style={{
                   borderRight: '1px solid var(--rule)',
                   borderBottom: '1px solid var(--rule)',
-                  padding: '22px 20px',
+                  padding: '20px',
                   display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 16,
+                  background: 'var(--paper)',
                 }}>
                   <div>
-                    <h3 style={{ fontFamily: 'var(--serif)', fontWeight: 400, fontSize: 20, color: 'var(--ink)', margin: '0 0 12px', lineHeight: 1.2 }}>
+                    <h3 dir="auto" style={{ fontFamily: 'var(--serif)', fontWeight: 500, fontSize: 19, color: 'var(--ink)', margin: '0 0 12px', lineHeight: 1.28 }}>
                       {bank.title}
                     </h3>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                      <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--ink-3)', padding: '3px 10px', border: '1px solid var(--rule)' }}>
+                      <span className="tag tag-ghost" style={{ fontSize: 10, padding: '3px 8px' }}>
                         {bank.question_count} سؤال
                       </span>
-                      <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--ink-3)', padding: '3px 10px', border: '1px solid var(--rule)', textTransform: 'uppercase' }}>
+                      <span className="tag tag-ghost" style={{ fontSize: 10, padding: '3px 8px', fontFamily: 'var(--mono)' }}>
                         {bank.source_type}
                       </span>
                       {bank.source_file_url && (
                         <a href="#" target="_blank" rel="noreferrer"
-                          onClick={event => openSource(event, bank.source_file_url)} style={{
-                            display: 'flex', alignItems: 'center', gap: 4,
-                            fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--navy)',
-                            padding: '3px 10px', border: '1px solid var(--navy)',
-                            textDecoration: 'none',
-                          }}>
+                          onClick={event => openSource(event, bank.source_file_url)}
+                          className="tag tag-navy"
+                          style={{ fontSize: 10, padding: '3px 8px', textDecoration: 'none' }}
+                        >
                           <FileText size={11} /> SOURCE
                         </a>
                       )}
-                      <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--ink-4)', padding: '3px 10px', border: '1px solid var(--rule)' }}>
+                      <span className="tag tag-ghost" style={{ fontSize: 10, padding: '3px 8px', color: 'var(--ink-3)' }}>
                         {bank.created_at ? new Date(bank.created_at).toLocaleDateString('ar-EG') : '—'}
                       </span>
                     </div>
                   </div>
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    {/* PRIMARY — host game */}
-                    <button onClick={() => handleStartGame(bank)} style={{
-                      padding: '15px 0',
-                      border: 'none',
-                      borderBottom: '3px solid color-mix(in srgb, var(--burgundy) 60%, black)',
-                      background: 'var(--burgundy)',
-                      color: '#F4F1EA',
-                      fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 700,
-                      letterSpacing: '0.18em', textTransform: 'uppercase',
-                      cursor: 'pointer', transition: 'filter 120ms',
-                    }}
-                      onMouseEnter={e => e.currentTarget.style.filter = 'brightness(1.12)'}
-                      onMouseLeave={e => e.currentTarget.style.filter = 'brightness(1)'}
-                    >▶ HOST GAME</button>
+                    <button
+                      onClick={() => handleStartGame(bank)}
+                      className="btn btn-burgundy"
+                      style={{ width: '100%', fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 700, letterSpacing: '0.12em' }}
+                    >
+                      ▶ HOST GAME
+                    </button>
 
-                    {/* SECONDARY row */}
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                      {/* VIEW / EDIT — ink fill, max contrast */}
-                      <button onClick={async () => { try { setSelectedBank(await deckRepository.edit(bank.id)) } catch(error) { alert(error.message) } }} style={{
-                        padding: '11px 0',
-                        border: '1px solid var(--ink)',
-                        background: 'var(--ink)',
-                        fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
-                        letterSpacing: '0.12em', textTransform: 'uppercase',
-                        color: 'var(--paper)',
-                        cursor: 'pointer', transition: 'opacity 120ms',
-                      }}
-                        onMouseEnter={e => e.currentTarget.style.opacity = '0.85'}
-                        onMouseLeave={e => e.currentTarget.style.opacity = '1'}
-                      >VIEW / EDIT</button>
+                      <button
+                        onClick={async () => { try { setSelectedBank(await deckRepository.edit(bank.id)) } catch(error) { alert(error.message) } }}
+                        className="btn btn-solid btn-sm"
+                        style={{ fontFamily: 'var(--mono)', fontSize: 10.5, letterSpacing: '0.08em' }}
+                      >
+                        VIEW / EDIT
+                      </button>
 
-                      {/* DELETE — tinted alert, clearly destructive */}
-                      <button onClick={() => handleDelete(bank.id)} disabled={deletingId === bank.id} style={{
-                        padding: '11px 0',
-                        border: '1px solid var(--alert)',
-                        background: 'color-mix(in srgb, var(--alert) 14%, var(--paper))',
-                        fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
-                        letterSpacing: '0.12em', textTransform: 'uppercase',
-                        color: 'var(--alert)',
-                        cursor: deletingId === bank.id ? 'not-allowed' : 'pointer',
-                        opacity: deletingId === bank.id ? 0.5 : 1,
-                        transition: 'opacity 120ms',
-                      }}>{deletingId === bank.id ? '…' : 'DELETE'}</button>
+                      <button
+                        onClick={() => handleDelete(bank.id)}
+                        disabled={deletingId === bank.id}
+                        className="btn btn-sm"
+                        style={{
+                          borderColor: 'var(--alert)',
+                          background: 'color-mix(in srgb, var(--alert) 10%, var(--paper))',
+                          color: 'var(--alert)',
+                          fontFamily: 'var(--mono)', fontSize: 10.5, letterSpacing: '0.08em',
+                          cursor: deletingId === bank.id ? 'not-allowed' : 'pointer',
+                          opacity: deletingId === bank.id ? 0.5 : 1,
+                        }}
+                      >
+                        {deletingId === bank.id ? '…' : 'DELETE'}
+                      </button>
                     </div>
                   </div>
                 </div>
