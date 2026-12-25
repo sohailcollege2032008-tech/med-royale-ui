@@ -1,0 +1,68 @@
+name: Med Royale UI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ui-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-unit:
+    name: Build & Unit Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Unit & boundary guard tests
+        run: npm run test:unit
+      - name: Production Vite build
+        run: npm run build
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-build
+          path: dist/
+          retention-days: 3
+
+  ui-matrix:
+    name: UI Tests (${{ matrix.device }})
+    needs: build-and-unit
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [desktop, tablet, mobile]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Download dist build
+        uses: actions/download-artifact@v4
+        with:
+          name: dist-build
+          path: dist/
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Run Playwright UI suite (${{ matrix.device }})
+        env:
+          CAPTURE_SCREENSHOTS: '1'
+        run: npx playwright test --project=${{ matrix.device }}
+      - name: Upload screenshots & report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-${{ matrix.device }}-artifacts
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 7
