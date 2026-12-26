@@ -32,8 +32,8 @@
 
   /* Typography */
   --serif:    'Fraunces', Georgia, serif;
-  --sans:     'Inter Tight', system-ui, sans-serif;
-  --arabic:   'IBM Plex Sans Arabic', sans-serif;
+  --sans:     'Cairo', 'Inter Tight', system-ui, sans-serif;
+  --arabic:   'Cairo', system-ui, sans-serif;
   --mono:     'JetBrains Mono', monospace;
 
   /* Spacing (8-pt scale) */

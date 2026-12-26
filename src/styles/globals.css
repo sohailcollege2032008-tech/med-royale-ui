@@ -27,11 +27,11 @@
   --color-choice-d:     #3C6E47;
 
   /* Fonts */
-  --font-sans:      'Inter Tight', system-ui, sans-serif;
+  --font-sans:      'Cairo', 'Inter Tight', system-ui, sans-serif;
   --font-display:   'Fraunces', Georgia, serif;
   --font-serif:     'Fraunces', Georgia, serif;
-  --font-editorial: 'Inter Tight', system-ui, sans-serif;
-  --font-arabic:    'IBM Plex Sans Arabic', sans-serif;
+  --font-editorial: 'Cairo', 'Inter Tight', system-ui, sans-serif;
+  --font-arabic:    'Cairo', system-ui, sans-serif;
   --font-mono:      'JetBrains Mono', monospace;
 
 
@@ -72,8 +72,8 @@
   --choice-d:    #3C6E47;
 
   --serif:    'Fraunces', Georgia, serif;
-  --sans:     'Inter Tight', system-ui, sans-serif;
-  --arabic:   'IBM Plex Sans Arabic', sans-serif;
+  --sans:     'Cairo', 'Inter Tight', system-ui, sans-serif;
+  --arabic:   'Cairo', system-ui, sans-serif;
   --mono:     'JetBrains Mono', monospace;
 
   --r-xs:   2px;

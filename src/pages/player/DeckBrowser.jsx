@@ -273,7 +273,7 @@ export default function DeckBrowser() {
   })
 
   return (
-    <div className="paper-grain" style={{ minHeight: '100svh', background: 'var(--paper)', color: 'var(--ink)', display: 'flex', flexDirection: 'column' }}>
+    <div className="paper-grain ar" dir="rtl" style={{ minHeight: '100svh', background: 'var(--paper)', color: 'var(--ink)', display: 'flex', flexDirection: 'column', fontFamily: 'var(--arabic)' }}>
 
       {/* ── Masthead ───────────────────────────────────────────────────── */}
       <header className="mr-masthead">
@@ -281,41 +281,40 @@ export default function DeckBrowser() {
           onClick={() => navigate('/player/dashboard')}
           style={{
             background: 'none', border: 'none', cursor: 'pointer',
-            fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: '0.1em',
-            textTransform: 'uppercase', color: 'var(--ink-3)', padding: '6px 0',
+            fontFamily: 'var(--arabic)', fontSize: 13.5, fontWeight: 600,
+            color: 'var(--ink-2)', padding: '6px 0', display: 'inline-flex', alignItems: 'center', gap: 6,
           }}
-        >← Back</button>
+        >→ الرئيسية</button>
 
-        <svg width={30} height={30} viewBox="0 0 100 100" fill="none" aria-label="Med Royale">
-          <circle cx="50" cy="50" r="46" stroke="var(--ink)" strokeWidth="1.5" />
-          <circle cx="50" cy="50" r="40" stroke="var(--ink)" strokeWidth="0.75" opacity="0.4" />
-          <text x="50" y="50" textAnchor="middle" dominantBaseline="central"
-            fontFamily="Fraunces, Georgia, serif" fontSize="28" fontWeight="500" fill="var(--ink)">MR</text>
-        </svg>
+        <span style={{ fontFamily: 'var(--serif)', fontSize: 16, fontWeight: 500, letterSpacing: '0.08em', color: 'var(--ink)' }}>
+          MED ROYALE
+        </span>
 
-        <span className="folio">Decks · Duel</span>
+        <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--burgundy)' }}>تحدي 1v1</span>
       </header>
 
-      <main className="mr-container" style={{ flex: 1, paddingTop: 'clamp(24px, 4vw, 40px)', paddingBottom: 64, display: 'flex', flexDirection: 'column', gap: 22 }}>
+      <main className="mr-container" style={{ flex: 1, paddingTop: 'clamp(22px, 3.5vw, 36px)', paddingBottom: 64, display: 'flex', flexDirection: 'column', gap: 20 }}>
 
         {/* Headline */}
         <section className="mr-fade-up" style={{
-          display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 14,
-          paddingBottom: 18, borderBottom: '2px solid var(--rule-strong)',
+          display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12,
+          paddingBottom: 16, borderBottom: '2px solid var(--rule-strong)',
         }}>
           <div>
-            <p className="folio" style={{ marginBottom: 8, color: 'var(--burgundy)' }}>THE DECKS</p>
             <h1 style={{
-              fontFamily: 'var(--serif)', fontWeight: 400,
-              fontSize: 'clamp(28px, 5vw, 46px)', lineHeight: 1.04,
-              letterSpacing: '-0.02em', margin: 0, color: 'var(--ink)',
+              fontFamily: 'var(--arabic)', fontWeight: 800,
+              fontSize: 'clamp(26px, 4.5vw, 38px)', lineHeight: 1.2,
+              margin: 0, color: 'var(--ink)',
             }}>
-              Choose a deck, <em style={{ fontWeight: 400, color: 'var(--burgundy)' }}>start a duel.</em>
+              اختر بنك الأسئلة، <span style={{ color: 'var(--burgundy)' }}>وابدأ التحدي</span>
             </h1>
+            <p style={{ fontSize: 13.5, color: 'var(--ink-3)', margin: '4px 0 0' }}>
+              اضغط على أي بنك لفتح تحدي 1v1 أو الانضمام للاعب منتظر.
+            </p>
           </div>
           {!loading && (
-            <span className="folio" style={{ color: 'var(--ink-3)' }}>
-              {filtered.length} / {decks.length} DECKS
+            <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--ink-3)' }}>
+              {filtered.length} من {decks.length} بنك
             </span>
           )}
         </section>

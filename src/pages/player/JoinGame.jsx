@@ -38,55 +38,51 @@ export default function JoinGame() {
   }[previewStatus]
 
   return (
-    <div className="paper-grain" style={{ minHeight: '100svh', background: 'var(--paper)', color: 'var(--ink)', display: 'flex', flexDirection: 'column' }}>
+    <div className="paper-grain ar" dir="rtl" style={{ minHeight: '100svh', background: 'var(--paper)', color: 'var(--ink)', display: 'flex', flexDirection: 'column', fontFamily: 'var(--arabic)' }}>
 
       {/* ── Masthead ───────────────────────────────────────────────────── */}
       <header className="mr-masthead">
         <Link to="/player/dashboard" style={{
-          fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: '0.1em',
-          textTransform: 'uppercase', color: 'var(--ink-3)', textDecoration: 'none', padding: '6px 0',
-        }}>← Back</Link>
+          fontFamily: 'var(--arabic)', fontSize: 13.5, fontWeight: 600,
+          color: 'var(--ink-2)', textDecoration: 'none', padding: '6px 0',
+        }}>→ الرئيسية</Link>
 
-        <svg width={30} height={30} viewBox="0 0 100 100" fill="none" aria-label="Med Royale">
-          <circle cx="50" cy="50" r="46" stroke="var(--ink)" strokeWidth="1.5" />
-          <circle cx="50" cy="50" r="40" stroke="var(--ink)" strokeWidth="0.75" opacity="0.4" />
-          <text x="50" y="50" textAnchor="middle" dominantBaseline="central"
-            fontFamily="Fraunces, Georgia, serif" fontSize="28" fontWeight="500" fill="var(--ink)">MR</text>
-        </svg>
+        <span style={{ fontFamily: 'var(--serif)', fontSize: 16, fontWeight: 500, letterSpacing: '0.08em', color: 'var(--ink)' }}>
+          MED ROYALE
+        </span>
 
-        <span className="folio">Join · Room</span>
+        <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--burgundy)' }}>دخول غرفة</span>
       </header>
 
       {/* ── Main ───────────────────────────────────────────────────────── */}
-      <main style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '36px 18px' }}>
+      <main style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '32px 18px' }}>
         <div className="mr-fade-up" style={{
           width: '100%', maxWidth: 440,
           background: 'var(--paper-2)',
           border: '1px solid var(--rule)',
           borderTop: '3px double var(--rule-strong)',
           borderRadius: 'var(--r-sm)',
-          padding: 'clamp(28px, 5vw, 40px) clamp(18px, 4vw, 32px)',
+          padding: 'clamp(28px, 5vw, 38px) clamp(18px, 4vw, 30px)',
           boxShadow: 'var(--shadow-2)',
         }}>
 
-          <p className="folio" style={{ textAlign: 'center', marginBottom: 12, letterSpacing: '0.24em', color: 'var(--burgundy)' }}>
-            CHAPTER I · ADMISSION
-          </p>
-
           <h1 style={{
-            fontFamily: 'var(--serif)', fontWeight: 400,
-            fontSize: 'clamp(30px, 7vw, 46px)', lineHeight: 1.04,
-            letterSpacing: '-0.025em', margin: '0 0 28px', textAlign: 'center',
+            fontFamily: 'var(--arabic)', fontWeight: 800,
+            fontSize: 'clamp(26px, 6vw, 34px)', lineHeight: 1.25,
+            margin: '0 0 8px', textAlign: 'center',
             color: 'var(--ink)',
           }}>
-            What is the<br />
-            <em style={{ fontWeight: 400, color: 'var(--burgundy)' }}>room code?</em>
+            أدخل <span style={{ color: 'var(--burgundy)' }}>كود الغرفة</span>
           </h1>
+          <p style={{ fontSize: 13.5, color: 'var(--ink-3)', textAlign: 'center', margin: '0 0 24px' }}>
+            الكود المكوّن من 6 حروف أو أرقام من منظّم المسابقة
+          </p>
 
           <form onSubmit={handleJoin}>
             {/* Character boxes */}
             <div
-              style={{ position: 'relative', marginBottom: 12, cursor: 'text' }}
+              dir="ltr"
+              style={{ position: 'relative', marginBottom: 14, cursor: 'text' }}
               onClick={() => inputRef.current?.focus()}
             >
               <div className="mr-code-row">
