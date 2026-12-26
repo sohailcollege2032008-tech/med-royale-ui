@@ -541,28 +541,28 @@ export default function HostGameRoom() {
       <div style={{ maxWidth: 1100, margin: '0 auto', padding: '20px 20px 60px', display: 'flex', flexDirection: 'column', gap: 16 }}>
 
         {/* ── Header ── */}
-        <div style={{ borderBottom: '3px double var(--rule-strong)', paddingBottom: 16, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16 }}>
-          <div>
+        <div className="mr-host-room-header" style={{ borderBottom: '3px double var(--rule-strong)', paddingBottom: 16 }}>
+          <div style={{ minWidth: 0 }}>
             <p style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-4)', marginBottom: 2 }}>
               HOST · GAME ROOM
             </p>
-            <h1 dir={getDir(room.title, room.force_rtl)} style={{ fontFamily: 'var(--serif)', fontWeight: 400, fontSize: 'clamp(20px, 4vw, 30px)', color: 'var(--ink)', margin: '0 0 6px', lineHeight: 1.1 }}>
+            <h1 dir={getDir(room.title, room.force_rtl)} style={{ fontFamily: 'var(--serif)', fontWeight: 400, fontSize: 'clamp(20px, 4vw, 30px)', color: 'var(--ink)', margin: '0 0 6px', lineHeight: 1.15 }}>
               {room.title}
             </h1>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <p style={{ fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 700, color: 'var(--navy)', letterSpacing: '0.18em' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+              <p style={{ fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 700, color: 'var(--navy)', letterSpacing: '0.16em' }}>
                 JOIN: {roomId}
               </p>
               <span style={{
                 fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase',
-                padding: '2px 8px', border: `1px solid ${statusColor}`, color: statusColor,
+                padding: '2px 8px', border: `1px solid ${statusColor}`, color: statusColor, borderRadius: 'var(--r-xs)',
               }}>{room.status}</span>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
             {/* Quick toggles */}
-            <div style={{ display: 'flex', gap: 6 }}>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               {[
                 { key: 'auto_mode', label: 'AUTO', color: 'var(--gold)', icon: <Zap size={11} /> },
                 { key: 'auto_accept', label: 'ACCEPT', color: 'var(--success)', icon: <UserCheck size={11} /> },
@@ -578,11 +578,11 @@ export default function HostGameRoom() {
                     }
                   }}
                   style={{
-                    display: 'flex', alignItems: 'center', gap: 4, padding: '5px 10px',
+                    display: 'flex', alignItems: 'center', gap: 4, padding: '6px 10px', borderRadius: 'var(--r-xs)',
                     border: `1px solid ${gameConfig[t.key] ? t.color : 'var(--rule)'}`,
                     background: gameConfig[t.key] ? `color-mix(in srgb, ${t.color} 10%, transparent)` : 'none',
                     color: gameConfig[t.key] ? t.color : 'var(--ink-4)',
-                    cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: '0.1em',
+                    cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: 9.5, letterSpacing: '0.08em',
                   }}>
                   {t.icon} {t.label}
                 </button>
@@ -596,9 +596,9 @@ export default function HostGameRoom() {
 
             {room.status !== 'finished' && (
               <button onClick={endCompetition} disabled={commandPending} style={{
-                display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px',
+                display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', borderRadius: 'var(--r-xs)',
                 border: '1px solid var(--alert)', background: 'none', cursor: commandPending ? 'not-allowed' : 'pointer',
-                fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: '0.1em',
+                fontFamily: 'var(--mono)', fontSize: 9.5, letterSpacing: '0.1em',
                 textTransform: 'uppercase', color: 'var(--alert)', opacity: commandPending ? 0.5 : 1,
               }}>
                 <StopCircle size={12} /> {commandPending ? 'ENDING…' : 'END'}
@@ -609,7 +609,7 @@ export default function HostGameRoom() {
 
         {/* ── LOBBY ── */}
         {room.status === 'lobby' && (
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 16 }}>
+          <div className="mr-host-lobby-grid">
 
             {/* Join Requests */}
             {card(
@@ -821,7 +821,7 @@ export default function HostGameRoom() {
                   </div>
                 )}
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 16 }}>
+                <div className="mr-choice-grid" style={{ marginBottom: 16 }}>
                   {currentQ.choices.map((choice, i) => {
                     const isCorrect = i === room.revealed_correct_index
                     const count     = answers.filter(a => a.selected_choice === i).length
@@ -1055,18 +1055,18 @@ export default function HostGameRoom() {
             ) : resultTab === 'leaderboard' ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 {/* Top 3 */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
                   {players.slice(0, 3).map((p, idx) => {
                     const rankColor = ['var(--gold)', 'var(--ink-3)', 'var(--burgundy)'][idx]
                     const medals    = ['🥇', '🥈', '🥉']
                     return (
                       <div key={p.user_id} style={{
-                        border: `1px solid ${rankColor}`, borderBottomWidth: 3,
+                        border: `1px solid ${rankColor}`, borderBottomWidth: 3, borderRadius: 'var(--r-sm)',
                         padding: '20px 16px', textAlign: 'center',
-                        background: `color-mix(in srgb, ${rankColor} 4%, transparent)`,
+                        background: `color-mix(in srgb, ${rankColor} 5%, transparent)`,
                       }}>
                         <p style={{ fontSize: 28, marginBottom: 8 }}>{medals[idx]}</p>
-                        <h3 style={{ fontFamily: 'var(--serif)', fontWeight: 400, fontSize: 18, color: 'var(--ink)', margin: '0 0 10px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.nickname}</h3>
+                        <h3 style={{ fontFamily: 'var(--serif)', fontWeight: 500, fontSize: 18, color: 'var(--ink)', margin: '0 0 10px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.nickname}</h3>
                         <p style={{ fontFamily: 'var(--mono)', fontSize: 22, fontWeight: 700, color: rankColor }}>{p.score}</p>
                         <p className="folio" style={{ fontSize: 9, marginTop: 4 }}>{['CHAMPION', 'RUNNER-UP', 'THIRD'][idx]}</p>
                       </div>
@@ -1076,7 +1076,8 @@ export default function HostGameRoom() {
 
                 {/* Full table */}
                 {card(
-                  <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                  <div className="mr-table-scroll">
+                  <table style={{ width: '100%', minWidth: 320, borderCollapse: 'collapse' }}>
                     <thead>
                       <tr style={{ borderBottom: '2px solid var(--rule-strong)' }}>
                         <th className="folio" style={{ padding: '10px 16px', textAlign: 'left', fontSize: 9 }}>#</th>
@@ -1113,6 +1114,7 @@ export default function HostGameRoom() {
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 )}
               </div>
             ) : (

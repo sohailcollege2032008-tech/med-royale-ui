@@ -1,42 +1,66 @@
-import React from 'react';
-import { Volume2, VolumeX, Sliders } from 'lucide-react';
-import { useSoundStore } from '../../stores/soundStore';
-import { soundManager } from '../../utils/soundManager';
+import React from 'react'
+import { Volume2, VolumeX, Sliders } from 'lucide-react'
+import { useSoundStore } from '../../stores/soundStore'
+import { soundManager } from '../../utils/soundManager'
 
 export default function SoundToggle({ className = '', showPreviewBtn = true }) {
-  const { soundEnabled, toggleSound, openSoundModal } = useSoundStore();
+  const { soundEnabled, toggleSound, openSoundModal } = useSoundStore()
 
   return (
-    <div className={`flex items-center gap-1.5 ${className}`}>
+    <div className={className} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
       {/* Quick Mute/Unmute Button */}
       <button
         onClick={() => {
-          toggleSound();
-          soundManager.playButtonClick();
+          toggleSound()
+          soundManager.playButtonClick()
         }}
-        title={soundEnabled ? "كتم الصوت" : "تشغيل الصوت"}
-        className={`p-2 rounded-xl border transition-all duration-200 active:scale-95 ${
-          soundEnabled
-            ? 'bg-gray-800/80 border-gray-700 text-primary hover:bg-gray-700/80 hover:border-primary/40 shadow-sm'
-            : 'bg-rose-500/10 border-rose-500/30 text-rose-400 hover:bg-rose-500/20'
-        }`}
+        title={soundEnabled ? 'كتم الصوت' : 'تشغيل الصوت'}
+        aria-label={soundEnabled ? 'كتم الصوت' : 'تشغيل الصوت'}
+        style={{
+          width: 32,
+          height: 32,
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          borderRadius: 'var(--r-sm)',
+          border: `1px solid ${soundEnabled ? 'var(--rule)' : 'var(--alert)'}`,
+          background: soundEnabled
+            ? 'var(--paper-2)'
+            : 'color-mix(in srgb, var(--alert) 10%, var(--paper))',
+          color: soundEnabled ? 'var(--ink-2)' : 'var(--alert)',
+          cursor: 'pointer',
+          transition: 'all 150ms var(--ease-out)',
+        }}
       >
-        {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+        {soundEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
       </button>
 
       {/* Sound Settings & Preview Button */}
       {showPreviewBtn && (
         <button
           onClick={() => {
-            soundManager.playButtonClick();
-            openSoundModal();
+            soundManager.playButtonClick()
+            openSoundModal()
           }}
           title="معاينة وتجربة المؤثرات الصوتية"
-          className="p-2 rounded-xl bg-gray-800/80 border border-gray-700 text-gray-300 hover:text-white hover:bg-gray-700/80 hover:border-primary/40 transition-all duration-200 active:scale-95"
+          aria-label="إعدادات ومعاينة الصوت"
+          style={{
+            width: 32,
+            height: 32,
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderRadius: 'var(--r-sm)',
+            border: '1px solid var(--rule)',
+            background: 'var(--paper-2)',
+            color: 'var(--ink-3)',
+            cursor: 'pointer',
+            transition: 'all 150ms var(--ease-out)',
+          }}
         >
-          <Sliders className="w-4 h-4 text-primary/80" />
+          <Sliders size={14} />
         </button>
       )}
     </div>
-  );
+  )
 }

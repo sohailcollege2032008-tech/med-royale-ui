@@ -1,102 +1,164 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { Users, Swords, Trophy, Clock, CheckCircle2, ArrowLeft } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
 import GoogleSignInButton from '../components/auth/GoogleSignInButton'
 import { takeReturnTo } from '../utils/returnTo'
 
-/* ── Brand Components ─────────────────────────────────────────────────────── */
-
-function MRMonogram({ size = 64, color = 'var(--ink)', bg = 'transparent', filled = false }) {
-  const stroke = Math.max(1.5, size * 0.02);
-  const inner = filled ? 'var(--paper)' : color;
-  const fill = filled ? color : bg;
-
-  // Unique ID for pattern to avoid collisions
-
+function BrandMark() {
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" style={{ display: 'block' }}>
-      <circle cx="50" cy="50" r={filled ? 44 : 48} fill={fill} stroke={color} strokeWidth={stroke} />
-      <circle cx="50" cy="50" r={filled ? 38 : 42} fill="none" stroke={color} strokeWidth={stroke * 0.5} opacity={filled ? 0.25 : 0.4} />
-      <text
-        x="50" y="55"
-        textAnchor="middle"
-        dominantBaseline="middle"
-        fontFamily="var(--serif)"
-        fontSize="38"
-        fontWeight="500"
-        fill={inner}
-        style={{ fontVariationSettings: '"opsz" 144' }}
-      >
-        M<tspan dx="-4" fontStyle="italic" fontWeight="400">R</tspan>
-      </text>
-      <path d={`M 35 16 L 40 20 M 65 16 L 60 20`} stroke={inner} strokeWidth={stroke * 0.7} fill="none" opacity={filled ? 0.6 : 0.8} />
-      <circle cx="50" cy={filled ? 80 : 84} r="1.6" fill={inner} opacity={filled ? 0.6 : 0.8} />
-    </svg>
-  );
-}
-
-function Wordmark({ size = 'md', color = 'var(--ink)', subtitle = true }) {
-  const scale = { sm: 0.8, md: 1, lg: 1.4, xl: 2 }[size] || 1;
-  return (
-    <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', color, lineHeight: 1 }}>
+    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
       <div style={{
-        fontFamily: 'var(--serif)',
-        fontSize: `${22 * scale}px`,
-        fontWeight: 500,
-        letterSpacing: '0.18em',
-        fontVariationSettings: '"opsz" 48, "SOFT" 0',
+        width: 36, height: 36, borderRadius: 'var(--r-sm)',
+        background: 'var(--burgundy)', color: '#FFFFFF',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        fontFamily: 'var(--serif)', fontWeight: 800, fontSize: 15, letterSpacing: '-0.02em',
+        boxShadow: '0 4px 12px color-mix(in srgb, var(--burgundy) 28%, transparent)',
+        flexShrink: 0,
       }}>
-        MED<span style={{ margin: `0 ${0.3 * scale}em`, fontStyle: 'italic', fontWeight: 300, letterSpacing: 0 }}>·</span>ROYALE
+        MR
       </div>
-      {subtitle && (
-        <div style={{
-          fontFamily: 'var(--mono)',
-          fontSize: `${8 * scale}px`,
-          letterSpacing: '0.28em',
-          color: 'currentColor',
-          opacity: 0.7,
-          marginTop: `${4 * scale}px`,
-          textTransform: 'uppercase',
-        }}>
-          An Academic Quiz Arena · Est. 2025
-        </div>
-      )}
+      <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15 }}>
+        <span style={{ fontFamily: 'var(--serif)', fontSize: 16, fontWeight: 800, color: 'var(--ink)', letterSpacing: '-0.01em' }}>
+          Med Royale
+        </span>
+        <span style={{ fontSize: 10.5, fontWeight: 500, color: 'var(--ink-3)' }}>
+          ساحة المسابقات الطبية
+        </span>
+      </div>
     </div>
-  );
+  )
 }
 
-function Lockup({ size = 'md', color = 'var(--ink)' }) {
-  const mgSize = { sm: 28, md: 36, lg: 48 }[size] || 36;
+const STEPS = [
+  { num: '01', title: 'غرف مسابقات لايف', desc: 'ادخل بكود الغرفة ونافس دفعتك كلها لحظة بلحظة مع ترتيب مباشر.', icon: Users, color: 'var(--navy)' },
+  { num: '02', title: 'تحديات ثنائية 1v1', desc: 'اختر بنك الأسئلة وافتح مواجهة مباشرة مع زميلك بحساب سرعة الإجابة.', icon: Swords, color: 'var(--burgundy)' },
+  { num: '03', title: 'بطولات خروج المغلوب', desc: 'تصفيات جماعية تليها شجرة نهائيات حية حتى تتويج بطل الدفعة.', icon: Trophy, color: 'var(--gold)' },
+]
+
+function LiveQuizPreview() {
+  const [picked, setPicked] = useState(1)
+  const choices = [
+    { key: 'A', text: 'Left anterior descending (LAD)' },
+    { key: 'B', text: 'Right coronary artery (RCA)' },
+    { key: 'C', text: 'Left circumflex artery (LCx)' },
+    { key: 'D', text: 'Left main coronary artery' },
+  ]
+
   return (
-    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12, color }}>
-      <MRMonogram size={mgSize} color={color} />
-      <div style={{ borderLeft: `1px solid ${color}`, opacity: 0.25, height: mgSize * 0.7 }} />
-      <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
-        <div style={{
-          fontFamily: 'var(--serif)',
-          fontSize: mgSize * 0.44,
-          fontWeight: 500,
-          letterSpacing: '0.12em',
-          fontVariationSettings: '"opsz" 48',
-        }}>
-          MED ROYALE
+    <div style={{
+      background: 'var(--paper-2)',
+      border: '1px solid var(--rule)',
+      borderRadius: 'var(--r-lg)',
+      boxShadow: 'var(--shadow-3)',
+      overflow: 'hidden',
+      width: '100%',
+      maxWidth: 460,
+      margin: '0 auto',
+    }}>
+      {/* Top Preview Bar */}
+      <div style={{
+        padding: '12px 16px',
+        background: 'var(--ink)',
+        color: 'var(--paper)',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <span style={{
+            width: 8, height: 8, borderRadius: '50%', background: '#4ADE80',
+            boxShadow: '0 0 0 3px rgba(74, 222, 128, 0.25)',
+          }} />
+          <span style={{ fontSize: 12, fontWeight: 700 }}>مباشر · Cardiology Block 62</span>
         </div>
-        <div style={{
-          fontFamily: 'var(--mono)',
-          fontSize: mgSize * 0.22,
-          letterSpacing: '0.2em',
-          opacity: 0.6,
-          marginTop: 3,
-          textTransform: 'uppercase',
+        <span dir="ltr" style={{
+          display: 'inline-flex', alignItems: 'center', gap: 4,
+          fontFamily: 'var(--mono)', fontSize: 11.5, fontWeight: 700,
+          background: 'rgba(255,255,255,0.14)', padding: '3px 8px', borderRadius: 'var(--r-full)',
         }}>
-          Quiz Arena
+          <Clock size={12} /> 18s
+        </span>
+      </div>
+
+      {/* Timer Strip */}
+      <div style={{ height: 4, background: 'var(--paper-3)' }}>
+        <div style={{ width: '62%', height: '100%', background: 'var(--burgundy)', borderRadius: '0 99px 99px 0' }} />
+      </div>
+
+      {/* Question Body */}
+      <div style={{ padding: '18px 18px 16px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div dir="ltr" style={{ textAlign: 'left' }}>
+          <span style={{
+            fontFamily: 'var(--mono)', fontSize: 10.5, fontWeight: 700,
+            color: 'var(--navy)', letterSpacing: '0.06em',
+          }}>
+            Q 3 / 10 · INTERNAL MEDICINE
+          </span>
+          <p style={{
+            fontFamily: 'var(--serif)', fontSize: 14.5, fontWeight: 600,
+            color: 'var(--ink)', lineHeight: 1.55, margin: '6px 0 0',
+          }}>
+            A 58-year-old man presents with chest pain. ECG shows ST-elevation in leads II, III, and aVF. Most likely occluded artery?
+          </p>
+        </div>
+
+        {/* Interactive Sample Choices */}
+        <div dir="ltr" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {choices.map((c, idx) => {
+            const isPicked = picked === idx
+            const isCorrect = idx === 1
+            const activeTone = isPicked
+              ? (isCorrect ? 'var(--success)' : 'var(--alert)')
+              : 'var(--rule)'
+            return (
+              <button
+                key={c.key}
+                type="button"
+                onClick={() => setPicked(idx)}
+                style={{
+                  display: 'flex', alignItems: 'center', gap: 10,
+                  padding: '10px 12px', borderRadius: 'var(--r-sm)',
+                  border: `1.5px solid ${activeTone}`,
+                  background: isPicked
+                    ? `color-mix(in srgb, ${activeTone} 10%, var(--paper-2))`
+                    : 'var(--paper)',
+                  cursor: 'pointer', textAlign: 'left',
+                  transition: 'all 150ms var(--ease-out)',
+                }}
+              >
+                <span style={{
+                  width: 26, height: 26, borderRadius: 'var(--r-xs)', flexShrink: 0,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
+                  background: isPicked ? activeTone : 'var(--paper-2)',
+                  color: isPicked ? '#FFFFFF' : 'var(--ink-2)',
+                  border: isPicked ? 'none' : '1px solid var(--rule)',
+                }}>
+                  {c.key}
+                </span>
+                <span style={{
+                  flex: 1, fontFamily: 'var(--serif)', fontSize: 13, fontWeight: 600,
+                  color: 'var(--ink)',
+                }}>
+                  {c.text}
+                </span>
+                {isPicked && isCorrect && <CheckCircle2 size={16} style={{ color: 'var(--success)', flexShrink: 0 }} />}
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Mini Standings Footer */}
+        <div style={{
+          paddingTop: 10, borderTop: '1px solid var(--rule)',
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12,
+        }}>
+          <span style={{ color: 'var(--ink-3)', fontWeight: 500 }}>جرّب تختار إجابة ↑</span>
+          <span style={{ fontWeight: 700, color: 'var(--burgundy)' }}>+200 نقطة للأسرع</span>
         </div>
       </div>
     </div>
-  );
+  )
 }
-
-/* ── Page ─────────────────────────────────────────────────────────────────── */
 
 export default function Landing() {
   const session     = useAuthStore(state => state.session)
@@ -123,169 +185,189 @@ export default function Landing() {
     setIsRetrying(false)
   }
 
-  const roleLabel    = profile?.role === 'owner' ? 'Owner' : profile?.role === 'host' ? 'Host' : 'Scholar'
+  const roleLabel    = profile?.role === 'owner' ? 'مالك المنصة' : profile?.role === 'host' ? 'منظّم مسابقات' : 'طالب طب'
   const roleTagClass = profile?.role === 'owner' ? 'tag tag-gold' : profile?.role === 'host' ? 'tag tag-navy' : 'tag tag-ghost'
   const dashPath     = profile?.role === 'owner' ? '/owner/dashboard' : profile?.role === 'host' ? '/host/dashboard' : '/player/dashboard'
-  const dashLabel    = profile?.role === 'owner' ? 'Owner Dashboard' : profile?.role === 'host' ? 'Host Dashboard' : 'Enter the Arena'
+  const dashLabel    = profile?.role === 'owner' ? 'لوحة المالك' : profile?.role === 'host' ? 'لوحة المنظّم' : 'ادخل الساحة الآن'
 
   return (
-    <div className="paper-grain" style={{ minHeight: '100svh', background: 'var(--paper)', display: 'flex', flexDirection: 'column' }}>
+    <div className="ar" dir="rtl" style={{
+      minHeight: '100svh', background: 'var(--paper)', color: 'var(--ink)',
+      display: 'flex', flexDirection: 'column', fontFamily: 'var(--arabic)',
+    }}>
 
-      {/* ── Masthead ───────────────────────────────────────────────────── */}
-      <header style={{
-        borderBottom: '3px double var(--rule-strong)',
-        padding: '20px 48px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 16,
-      }}>
-        <span className="folio" style={{ flex: 1 }}>Academic · Quiz Arena</span>
-        <Lockup size="md" />
-        <span className="folio" style={{ flex: 1, textAlign: 'right' }}>Est. 2025</span>
+      {/* Sticky Clean Navbar */}
+      <header className="mr-masthead">
+        <BrandMark />
+        <div className="mr-masthead-side" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <span className="tag tag-ghost">جامعة الأزهر · دفعة 62</span>
+        </div>
       </header>
 
-      {/* ── Hero ───────────────────────────────────────────────────────── */}
-      <main style={{
+      {/* Main Content */}
+      <main className="mr-container" style={{
         flex: 1,
+        paddingTop: 'clamp(28px, 5vw, 56px)',
+        paddingBottom: 96,
         display: 'flex',
         flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '64px 24px',
+        gap: 'clamp(36px, 5vw, 56px)',
       }}>
-        <div style={{ textAlign: 'center', maxWidth: 680, width: '100%' }}>
 
-          {/* Headline */}
-          <h1 style={{
-            fontFamily: 'var(--serif)',
-            fontSize: 'clamp(44px, 8vw, 100px)',
-            fontWeight: 400,
-            lineHeight: 0.95,
-            letterSpacing: '-0.025em',
-            color: 'var(--ink)',
-            margin: '0 0 36px',
-          }}>
-            An Academic<br />
-            <em style={{ color: 'var(--burgundy)' }}>Quiz Arena.</em>
-          </h1>
-
-          {/* Double rule */}
-          <div className="rule-double" style={{ marginBottom: 48 }} />
-
-          {/* ── Auth States ──────────────────────────────────────────── */}
-
-          {!initialized && (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, color: 'var(--ink-3)' }}>
-              <span style={{
-                display: 'inline-block', width: 16, height: 16,
-                border: '2px solid var(--rule)', borderTopColor: 'var(--ink)',
-                borderRadius: '50%', animation: 'mr-spin 1.2s linear infinite',
-              }} />
-              <span className="folio">Loading</span>
+        {/* Split Hero: Copy + CTA (right) / Live Interactive Quiz Preview (left) */}
+        <section style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 330px), 1fr))',
+          alignItems: 'center',
+          gap: 'clamp(28px, 5vw, 56px)',
+        }}>
+          {/* Copy + Auth */}
+          <div className="mr-fade-up" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+              <span className="tag tag-burgundy">مشروع دكتور · مجاني للطلبة</span>
             </div>
-          )}
 
-          {initialized && !session && (
-            <div className="card" style={{
-              display: 'inline-flex', flexDirection: 'column',
-              alignItems: 'center', gap: 20, padding: '36px 48px',
+            <h1 style={{
+              fontFamily: 'var(--arabic)',
+              fontSize: 'clamp(30px, 5.2vw, 48px)',
+              fontWeight: 800,
+              lineHeight: 1.22,
+              letterSpacing: '-0.01em',
+              margin: 0,
+              color: 'var(--ink)',
             }}>
-              <p style={{ fontFamily: 'var(--serif)', fontSize: 17, color: 'var(--ink-2)', margin: 0 }}>
-                Sign in to compete
-              </p>
-              <GoogleSignInButton />
-            </div>
-          )}
+              ذاكر الطب بطريقة<br />
+              <span style={{ color: 'var(--burgundy)' }}>فيها تحدّي حقيقي.</span>
+            </h1>
 
-          {initialized && session && !profile && (
-            <div className="card" style={{
-              display: 'inline-flex', flexDirection: 'column',
-              alignItems: 'center', gap: 16, padding: '32px 40px',
-              maxWidth: 360, width: '100%',
+            <p style={{
+              fontSize: 'clamp(14.5px, 1.7vw, 16.5px)',
+              color: 'var(--ink-2)',
+              lineHeight: 1.8,
+              maxWidth: 480,
+              margin: 0,
             }}>
-              <span className="tag tag-alert">
-                {isRetrying ? 'جاري المحاولة...' : 'تعذّر تحميل بيانات الحساب'}
-              </span>
-              <p style={{ fontFamily: 'var(--arabic)', color: 'var(--ink-3)', fontSize: 14, lineHeight: 1.6, margin: 0 }}>
-                {isRetrying
-                  ? 'جاري إعادة تحميل بيانات حسابك...'
-                  : 'تحقق من الاتصال وحاول مجددًا.'
-                }
-              </p>
-              <button onClick={handleRetry} disabled={isRetrying} className="btn btn-solid" style={{ width: '100%' }}>
-                إعادة المحاولة
-              </button>
-              <button onClick={handleSignOut} disabled={isRetrying} className="btn btn-sm" style={{ width: '100%', color: 'var(--alert)', borderColor: 'var(--alert)', background: 'transparent' }}>
-                تسجيل الخروج
-              </button>
-            </div>
-          )}
+              ادخل غرف مسابقات مباشرة مع دفعتك، افتح تحدي 1v1 مع زميلك، أو نافس في بطولات خروج المغلوب بأسئلة طبية عربية وإنجليزية وصور إكلينيكية.
+            </p>
 
-          {initialized && session && profile && (
-            <div className="card" style={{
-              display: 'inline-flex', flexDirection: 'column',
-              alignItems: 'center', gap: 20, padding: '36px 48px', minWidth: 300,
-            }}>
-              {/* Avatar */}
-              <div style={{
-                width: 72, height: 72, borderRadius: '50%',
-                border: '2px solid var(--ink)',
-                overflow: 'hidden',
-                background: 'var(--paper-3)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                flexShrink: 0,
-              }}>
-                {profile.avatar_url
-                  ? <img src={profile.avatar_url} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  : <span style={{ fontFamily: 'var(--serif)', fontSize: 26, fontWeight: 500, color: 'var(--ink)' }}>
-                      {(profile.display_name || '?').slice(0, 2).toUpperCase()}
-                    </span>
-                }
-              </div>
+            {/* Auth Control */}
+            <div style={{ maxWidth: 340, width: '100%', paddingTop: 6 }}>
+              {!initialized && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 0', color: 'var(--ink-3)' }}>
+                  <span style={{
+                    display: 'inline-block', width: 16, height: 16,
+                    border: '2px solid var(--rule)', borderTopColor: 'var(--burgundy)',
+                    borderRadius: '50%', animation: 'mr-spin 1s linear infinite',
+                  }} />
+                  <span style={{ fontSize: 13.5, fontWeight: 600 }}>جاري التحميل...</span>
+                </div>
+              )}
 
-              {/* Name + role */}
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-                <p style={{ fontFamily: 'var(--serif)', fontSize: 20, fontWeight: 500, color: 'var(--ink)', margin: 0, lineHeight: 1.2 }}>
-                  {profile.display_name}
-                </p>
-                <span className={roleTagClass}>{roleLabel}</span>
-              </div>
+              {initialized && !session && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <GoogleSignInButton />
+                  <p style={{ fontSize: 12, color: 'var(--ink-3)', margin: 0 }}>
+                    دخول فوري بحساب جوجل · بدون تسجيل أو كلمات سر
+                  </p>
+                </div>
+              )}
 
-              {/* Divider */}
-              <div className="rule" style={{ width: '100%' }} />
+              {initialized && session && !profile && (
+                <div className="card" style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <span className="tag tag-alert" style={{ alignSelf: 'flex-start' }}>
+                    {isRetrying ? 'جاري المحاولة...' : 'تعذّر تحميل بيانات الحساب'}
+                  </span>
+                  <button onClick={handleRetry} disabled={isRetrying} className="btn btn-solid">
+                    إعادة المحاولة
+                  </button>
+                  <button onClick={handleSignOut} disabled={isRetrying} className="btn btn-soft btn-sm" style={{ color: 'var(--alert)' }}>
+                    تسجيل الخروج
+                  </button>
+                </div>
+              )}
 
-              {/* Actions */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%' }}>
-                <Link to={dashPath} className="btn btn-burgundy btn-lg" style={{ width: '100%', justifyContent: 'center' }}>
-                  {dashLabel}
-                </Link>
-                {profile.role === 'owner' && (
-                  <Link to="/host/dashboard" className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center' }}>
-                    Host Dashboard
+              {initialized && session && profile && (
+                <div className="card" style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <div style={{
+                      width: 44, height: 44, borderRadius: '50%',
+                      border: '2px solid var(--burgundy)', overflow: 'hidden',
+                      background: 'var(--paper-3)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+                    }}>
+                      {profile.avatar_url
+                        ? <img src={profile.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        : <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--ink)' }}>
+                            {(profile.display_name || '?').slice(0, 2).toUpperCase()}
+                          </span>
+                      }
+                    </div>
+                    <div>
+                      <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink)', margin: 0 }}>{profile.display_name}</p>
+                      <span className={roleTagClass} style={{ marginTop: 4, fontSize: 10.5 }}>{roleLabel}</span>
+                    </div>
+                  </div>
+                  <Link to={dashPath} className="btn btn-burgundy btn-lg" style={{ width: '100%' }}>
+                    {dashLabel}
+                    <ArrowLeft size={17} />
                   </Link>
-                )}
-                <button onClick={handleSignOut} className="btn btn-soft btn-sm" style={{ width: '100%' }}>
-                  تسجيل الخروج
-                </button>
-              </div>
+                </div>
+              )}
             </div>
-          )}
+          </div>
 
-        </div>
+          {/* Interactive Preview Card */}
+          <div className="mr-fade-up mr-fade-up-1">
+            <LiveQuizPreview />
+          </div>
+        </section>
+
+        {/* 3 Modes Section */}
+        <section className="mr-fade-up mr-fade-up-2" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div>
+            <h2 style={{ fontSize: 'clamp(20px, 3vw, 24px)', fontWeight: 700, margin: 0, color: 'var(--ink)' }}>
+              3 أنماط لعب تناسبك
+            </h2>
+            <p style={{ fontSize: 13.5, color: 'var(--ink-3)', margin: '4px 0 0' }}>
+              سواء مراجعة سريعة مع صاحبك أو بطولة رسمية للدفعة كلها.
+            </p>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16 }}>
+            {STEPS.map((s) => {
+              const Icon = s.icon
+              return (
+                <div key={s.num} className="card" style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <div style={{
+                      width: 42, height: 42, borderRadius: 'var(--r-sm)',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      background: `color-mix(in srgb, ${s.color} 12%, transparent)`,
+                      color: s.color,
+                    }}>
+                      <Icon size={21} />
+                    </div>
+                    <span style={{ fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 700, color: 'var(--ink-4)' }}>
+                      {s.num}
+                    </span>
+                  </div>
+                  <h3 style={{ fontSize: 17, fontWeight: 700, margin: 0, color: 'var(--ink)' }}>{s.title}</h3>
+                  <p style={{ fontSize: 13.5, color: 'var(--ink-3)', lineHeight: 1.7, margin: 0 }}>{s.desc}</p>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
       </main>
 
-      {/* ── Footer ─────────────────────────────────────────────────────── */}
-      <footer className="rule" style={{
-        padding: '14px 48px',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
+      <footer className="rule mr-footer-safe" style={{
+        padding: '16px clamp(16px, 3vw, 28px)',
+        display: 'flex', flexWrap: 'wrap',
+        justifyContent: 'space-between', alignItems: 'center', gap: 8,
+        background: 'var(--paper-2)',
       }}>
-        <span className="folio">Al-Azhar University · Batch 62</span>
-        <span className="folio" />
+        <span style={{ fontSize: 12, color: 'var(--ink-3)' }}>Med Royale · جامعة الأزهر — كلية الطب (دفعة 62)</span>
+        <span className="folio">EST. 2025</span>
       </footer>
-
     </div>
   )
 }

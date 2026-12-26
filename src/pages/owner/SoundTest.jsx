@@ -1,22 +1,22 @@
-import React, { useState } from 'react';
-import { Volume2, VolumeX, Play, Sliders, Sparkles, Bell, Trophy, ShieldAlert, CheckCircle, XCircle, Clock, ArrowLeft, RefreshCw, Radio } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import { soundManager } from '../../utils/soundManager';
-import { useSoundStore } from '../../stores/soundStore';
+import React, { useState } from 'react'
+import { Volume2, VolumeX, Play, Sliders, Sparkles, Bell, Trophy, ShieldAlert, CheckCircle, XCircle, Clock, RefreshCw } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { soundManager } from '../../utils/soundManager'
+import { useSoundStore } from '../../stores/soundStore'
 
 export default function SoundTest() {
-  const navigate = useNavigate();
-  const { soundEnabled, sfxVolume, toggleSound, setVolume } = useSoundStore();
-  const [activePlaying, setActivePlaying] = useState(null);
+  const navigate = useNavigate()
+  const { soundEnabled, sfxVolume, toggleSound, setVolume } = useSoundStore()
+  const [activePlaying, setActivePlaying] = useState(null)
 
   const soundCatalog = [
     {
       id: 'correct',
       nameAr: 'إجابة صحيحة (Correct Double-Ding)',
       nameEn: 'Subtle 0.2s Arcade Twin Chime',
-      desc: 'صوت إجابة صحيحة ناعم وسريع جدًا (0.2 ثانية) خالي من أي مبالغة',
+      desc: 'صوت إجابة صحيحة ناعم وسريع جداً (0.2 ثانية) خالي من أي مبالغة',
       icon: CheckCircle,
-      color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30 hover:border-emerald-400',
+      tone: 'var(--success)',
       play: () => soundManager.playCorrect(),
     },
     {
@@ -25,25 +25,25 @@ export default function SoundTest() {
       nameEn: 'Subtle 0.2s Low Thud',
       desc: 'صوت خطأ خفيف وهادئ (0.2 ثانية) غير مزعج وبدون بوزر قوي',
       icon: XCircle,
-      color: 'text-rose-400 bg-rose-500/10 border-rose-500/30 hover:border-rose-400',
+      tone: 'var(--alert)',
       play: () => soundManager.playWrong(),
     },
     {
       id: 'match_alert',
       nameAr: 'تنبيه دخول المباراة (Match Notification)',
       nameEn: 'Subtle 0.25s Dual Ring',
-      desc: 'نغمة تنبيه ناعمة وأنيقة عند جاهزية المبارارة واستدعاء اللاعب',
+      desc: 'نغمة تنبيه ناعمة وأنيقة عند جاهزية المباراة واستدعاء اللاعب',
       icon: Bell,
-      color: 'text-amber-400 bg-amber-500/10 border-amber-500/30 hover:border-amber-400',
+      tone: 'var(--gold)',
       play: () => soundManager.playMatchAlert(),
     },
     {
       id: 'stage_start',
       nameAr: 'افتتاح الجولات (Stage Start Chime)',
       nameEn: 'Subtle 0.3s Power-Up',
-      desc: 'نغمة حماسية خفيفة وسريعة لاقتتاح الجولات والمراحل',
+      desc: 'نغمة حماسية خفيفة وسريعة لافتتاح الجولات والمراحل',
       icon: Sparkles,
-      color: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30 hover:border-cyan-400',
+      tone: 'var(--navy)',
       play: () => soundManager.playStageStart(),
     },
     {
@@ -52,7 +52,7 @@ export default function SoundTest() {
       nameEn: 'Subtle 0.4s Victory Melody',
       desc: 'نغمة فوز سريعة وهادئة عند تحقيق الفوز بالبطولة أو الدويل',
       icon: Trophy,
-      color: 'text-yellow-400 bg-yellow-500/10 border-yellow-500/30 hover:border-yellow-400',
+      tone: 'var(--gold)',
       play: () => soundManager.playVictory(),
     },
     {
@@ -61,7 +61,7 @@ export default function SoundTest() {
       nameEn: 'Subtle 0.25s Minor Cadence',
       desc: 'صوت هادئ جداً عند الإقصاء أو خسارة الدويل',
       icon: ShieldAlert,
-      color: 'text-purple-400 bg-purple-500/10 border-purple-500/30 hover:border-purple-400',
+      tone: 'var(--burgundy)',
       play: () => soundManager.playDefeat(),
     },
     {
@@ -70,7 +70,7 @@ export default function SoundTest() {
       nameEn: 'Subtle 15ms Wooden Tap',
       desc: 'تكتكة خفيفة في آخر 5 ثوانٍ من السؤال',
       icon: Clock,
-      color: 'text-blue-400 bg-blue-500/10 border-blue-500/30 hover:border-blue-400',
+      tone: 'var(--navy)',
       play: () => soundManager.playTick(),
     },
     {
@@ -79,147 +79,150 @@ export default function SoundTest() {
       nameEn: 'Subtle 15ms Switch Click',
       desc: 'صوت ناعم جداً عند الضغط على الأزرار',
       icon: RefreshCw,
-      color: 'text-gray-300 bg-gray-700/30 border-gray-600/30 hover:border-gray-400',
+      tone: 'var(--ink-2)',
       play: () => soundManager.playButtonClick(),
     },
-  ];
+  ]
 
   const handlePlaySound = (sound) => {
-    setActivePlaying(sound.id);
-    sound.play();
-    setTimeout(() => setActivePlaying(null), 400);
-  };
+    setActivePlaying(sound.id)
+    sound.play()
+    setTimeout(() => setActivePlaying(null), 400)
+  }
 
   return (
-    <div
-      className="min-h-screen bg-gray-950 text-white p-4 sm:p-8 font-sans selection:bg-primary selection:text-black"
-      dir="rtl"
-    >
-      <div className="max-w-4xl mx-auto space-y-6">
+    <div className="paper-grain" style={{ minHeight: '100svh', background: 'var(--paper)', color: 'var(--ink)', paddingBottom: 64 }} dir="rtl">
+      <header className="mr-masthead" dir="ltr">
+        <button
+          onClick={() => navigate('/')}
+          style={{
+            background: 'none', border: 'none', cursor: 'pointer',
+            fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: '0.1em',
+            textTransform: 'uppercase', color: 'var(--ink-3)',
+          }}
+        >
+          ← Back
+        </button>
+        <span className="folio" style={{ color: 'var(--ink)', fontWeight: 600 }}>SFX · STUDIO</span>
+        <span className="folio mr-masthead-side">Clean Audio &lt;0.4s</span>
+      </header>
 
-        {/* Top Header Navigation */}
-        <div className="flex items-center justify-between border-b border-gray-800 pb-4">
-          <button
-            onClick={() => navigate('/')}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:border-gray-700 transition-colors text-sm font-semibold"
-          >
-            <ArrowLeft className="w-4 h-4 rotate-180" />
-            <span>العودة للرئيسية</span>
-          </button>
-
-          <div className="flex items-center gap-3">
-            <span className="px-3 py-1 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono rounded-full flex items-center gap-1.5">
-              <Radio className="w-3.5 h-3.5 animate-pulse" />
-              {'Subtle & Crisp Modern Game SFX (<0.4s)'}
-            </span>
+      <main className="mr-container" style={{ paddingTop: 28, display: 'flex', flexDirection: 'column', gap: 24 }}>
+        {/* Studio Header & Controls */}
+        <section style={{
+          border: '1px solid var(--rule)', borderTop: '2px solid var(--rule-strong)',
+          background: 'var(--paper-2)', padding: 'clamp(20px, 3vw, 28px)',
+          display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 20,
+        }}>
+          <div style={{ flex: '1 1 280px' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--burgundy)', marginBottom: 8 }}>
+              <Sliders size={14} />
+              <span className="folio" style={{ color: 'var(--burgundy)' }}>MED ROYALE · SFX STUDIO</span>
+            </div>
+            <h1 className="ar" style={{ fontFamily: 'var(--serif)', fontWeight: 400, fontSize: 'clamp(24px, 4vw, 34px)', margin: 0, lineHeight: 1.2 }}>
+              مؤثرات صوتية ناعمة وسريعة
+            </h1>
+            <p className="ar" style={{ fontSize: 13.5, color: 'var(--ink-3)', marginTop: 8, maxWidth: 520, lineHeight: 1.65 }}>
+              تم تنعيم جميع المؤثرات لتكون قصيرة، هادئة، وخفيفة أثناء الجيم والبطولات.
+            </p>
           </div>
-        </div>
 
-        {/* Hero Section */}
-        <div className="bg-gradient-to-br from-gray-900 via-gray-900 to-gray-950 border border-gray-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div>
-              <div className="flex items-center gap-2 text-primary font-mono text-xs font-semibold mb-2">
-                <Sliders className="w-4 h-4" />
-                <span>MED ROYALE — CLEAN & SUBTLE SFX STUDIO</span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
-                مؤثرات صوتية ناعمة وسريعة (Clean Game SFX) 🎯
-              </h1>
-              <p className="text-sm text-gray-400 mt-2 max-w-xl leading-relaxed">
-                تم تبسيط وتنعيم جميع المؤثرات لتصبح قصيرة جداً (أقل من 0.3 ثانية)، هادئة، وخالية تماماً من أي دراما أو مبالغات أو أصوات صاخبة!
-              </p>
+          <div style={{
+            width: '100%', maxWidth: 260, background: 'var(--paper)',
+            border: '1px solid var(--rule)', borderRadius: 'var(--r-sm)',
+            padding: 16, display: 'flex', flexDirection: 'column', gap: 12,
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <span className="ar" style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--ink-2)' }}>حالة الصوت</span>
+              <button
+                onClick={toggleSound}
+                className="ar"
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 6,
+                  padding: '5px 10px', borderRadius: 'var(--r-xs)', cursor: 'pointer',
+                  fontSize: 11.5, fontWeight: 600, fontFamily: 'var(--arabic)',
+                  border: `1px solid ${soundEnabled ? 'var(--success)' : 'var(--alert)'}`,
+                  background: soundEnabled
+                    ? 'color-mix(in srgb, var(--success) 10%, var(--paper))'
+                    : 'color-mix(in srgb, var(--alert) 10%, var(--paper))',
+                  color: soundEnabled ? 'var(--success)' : 'var(--alert)',
+                }}
+              >
+                {soundEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
+                <span>{soundEnabled ? 'مفعل' : 'مكتوم'}</span>
+              </button>
             </div>
 
-            {/* Master Volume Controls */}
-            <div className="w-full sm:w-auto bg-gray-950/80 border border-gray-800 p-4 rounded-2xl flex flex-col gap-3 min-w-[240px]">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-gray-400">حالة الصوت:</span>
-                <button
-                  onClick={() => toggleSound()}
-                  className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all ${
-                    soundEnabled ? 'bg-primary/20 text-primary border border-primary/30' : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
-                  }`}
-                >
-                  {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-                  <span>{soundEnabled ? 'مفعل' : 'مكتوم'}</span>
-                </button>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Volume2 className="w-4 h-4 text-gray-400 shrink-0" />
-                <input
-                  type="range"
-                  min="0"
-                  max="1"
-                  step="0.05"
-                  value={sfxVolume}
-                  onChange={(e) => setVolume(parseFloat(e.target.value))}
-                  className="w-full accent-primary cursor-pointer"
-                />
-                <span className="text-xs font-mono text-gray-300 w-8 text-left font-bold">
-                  {Math.round(sfxVolume * 100)}%
-                </span>
-              </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <Volume2 size={15} style={{ color: 'var(--ink-3)', flexShrink: 0 }} />
+              <input
+                type="range" min="0" max="1" step="0.05"
+                value={sfxVolume}
+                onChange={(e) => setVolume(parseFloat(e.target.value))}
+                style={{ width: '100%', accentColor: 'var(--burgundy)', cursor: 'pointer' }}
+              />
+              <span dir="ltr" style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--ink)', minWidth: 34, textAlign: 'left' }}>
+                {Math.round(sfxVolume * 100)}%
+              </span>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Sound Catalog Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* Catalog Grid */}
+        <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
           {soundCatalog.map((sound) => {
-            const Icon = sound.icon;
-            const isPlaying = activePlaying === sound.id;
-
+            const Icon = sound.icon
+            const isPlaying = activePlaying === sound.id
             return (
               <div
                 key={sound.id}
-                className={`p-5 rounded-2xl bg-gray-900/80 border transition-all duration-200 flex flex-col justify-between gap-4 group ${
-                  isPlaying ? 'border-primary ring-2 ring-primary/20 scale-[1.01]' : 'border-gray-800 hover:border-gray-700'
-                }`}
+                style={{
+                  padding: 18, background: 'var(--paper)',
+                  border: `1px solid ${isPlaying ? sound.tone : 'var(--rule)'}`,
+                  borderBottom: `2px solid ${isPlaying ? sound.tone : 'var(--rule-strong)'}`,
+                  borderRadius: 'var(--r-sm)',
+                  display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 14,
+                  transition: 'border-color 160ms var(--ease-out), background 160ms var(--ease-out)',
+                }}
               >
-                <div className="flex items-start gap-4">
-                  <div className={`p-3.5 rounded-xl border shrink-0 transition-transform ${sound.color} ${isPlaying ? 'scale-110' : ''}`}>
-                    <Icon className="w-6 h-6" />
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+                  <div style={{
+                    width: 40, height: 40, borderRadius: 'var(--r-xs)', flexShrink: 0,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    border: `1px solid ${sound.tone}`,
+                    background: `color-mix(in srgb, ${sound.tone} 10%, var(--paper))`,
+                    color: sound.tone,
+                  }}>
+                    <Icon size={18} />
                   </div>
-                  <div>
-                    <h3 className="text-base font-bold text-white group-hover:text-primary transition-colors">
+                  <div style={{ minWidth: 0 }}>
+                    <h3 className="ar" style={{ fontSize: 14.5, fontWeight: 600, margin: 0, color: 'var(--ink)' }}>
                       {sound.nameAr}
                     </h3>
-                    <span className="text-xs font-mono text-gray-400 block mt-0.5">{sound.nameEn}</span>
-                    <p className="text-xs text-gray-400 mt-2 leading-normal">{sound.desc}</p>
+                    <span dir="ltr" className="folio" style={{ display: 'block', marginTop: 3, fontSize: 9 }}>
+                      {sound.nameEn}
+                    </span>
+                    <p className="ar" style={{ fontSize: 12.5, color: 'var(--ink-3)', marginTop: 8, lineHeight: 1.55 }}>
+                      {sound.desc}
+                    </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-end border-t border-gray-800/60 pt-3">
+                <div style={{ borderTop: '1px solid var(--rule)', paddingTop: 12, display: 'flex', justifyContent: 'flex-end' }}>
                   <button
                     onClick={() => handlePlaySound(sound)}
-                    className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs transition-all active:scale-95 shadow-md ${
-                      isPlaying
-                        ? 'bg-primary text-gray-950 shadow-primary/30'
-                        : 'bg-gray-800 text-white hover:bg-primary/20 hover:text-primary hover:border-primary/40 border border-gray-700'
-                    }`}
+                    className={`btn btn-sm ar ${isPlaying ? 'btn-burgundy' : 'btn-soft'}`}
+                    style={{ fontFamily: 'var(--arabic)' }}
                   >
-                    <Play className={`w-4 h-4 fill-current ${isPlaying ? 'animate-bounce' : ''}`} />
-                    <span>{isPlaying ? 'جاري التشغيل…' : 'تجربة الصوت الخفيف (Play)'}</span>
+                    <Play size={13} fill="currentColor" />
+                    <span>{isPlaying ? 'جاري التشغيل…' : 'تجربة الصوت'}</span>
                   </button>
                 </div>
               </div>
-            );
+            )
           })}
-        </div>
-
-        {/* Admin Instructions Footer */}
-        <div className="p-5 rounded-2xl bg-cyan-950/30 border border-cyan-800/40 text-cyan-300 text-xs leading-relaxed">
-          <p className="font-bold mb-1">📌 ملاحظة Sohail:</p>
-          <p>
-            هذه المؤثرات الصوتية تم تصميمها وتنعيمها لتكون قصيرة وهادئة تماماً وخفيفة في الألعاب. جربها الآن في هذه الصفحة، وعند موافقتك قل لي "تمام" وسأعتمدها في الموقع مباشرة!
-          </p>
-        </div>
-
-      </div>
+        </section>
+      </main>
     </div>
-  );
+  )
 }

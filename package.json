@@ -18,6 +18,8 @@
     "test:all": "npm run test:unit && npm run build && npm run test:ui"
   },
   "dependencies": {
+    "@fontsource/alexandria": "^6.0.0",
+    "@fontsource/plus-jakarta-sans": "^6.0.0",
     "@tailwindcss/postcss": "^4.2.2",
     "autoprefixer": "^10.4.27",
     "canvas-confetti": "^1.9.4",

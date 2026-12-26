@@ -1,13 +1,8 @@
 import { tournamentService } from '../../services/tournamentService'
 import { roomService } from '../../services/gameService'
-
-
-
 import React, { useState, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-
-
-
+import { ArrowRight, Hash } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
 import { useAuthStore } from '../../stores/authStore'
 import { addActiveTournamentId } from '../../utils/activeTournament'
@@ -18,6 +13,7 @@ export default function JoinGame() {
   const [code, setCode]         = useState('')
   const [nickname, setNickname] = useState('')
   const [loading, setLoading]   = useState(false)
+  const [focused, setFocused]   = useState(false)
   const [previewStatus, setPreviewStatus] = useState(null)
   const [submitError, setSubmitError]   = useState(null)
   const navigate = useNavigate()
@@ -33,75 +29,88 @@ export default function JoinGame() {
   const handleJoin = async e => { e.preventDefault(); if(code.length!==6 || !session) return; setLoading(true); setSubmitError(null); try { const preview=await roomService.preview(code.toUpperCase());if(preview.status==='tournament'){const joined=await tournamentService.join(code.toUpperCase());const tid=joined.id||joined.tournament_id;addActiveTournamentId(tid);track('join_submit',{ok:true,kind:'tournament'});navigate(`/tournament/${tid}/wait`);return}const result=await roomService.join(code.toUpperCase()); if(result.tournament_id){addActiveTournamentId(result.tournament_id);track('join_submit',{ok:true,kind:'tournament'});navigate(`/tournament/${result.tournament_id}/wait`)} else {const kind=String(result.status||'joined').slice(0,24);track('join_submit',{ok:true,kind});navigate(`/player/${['active','approved'].includes(result.status)?'game':'waiting'}/${result.id}`)} } catch(err){track('join_submit',{ok:false,status:Number(err?.status)||0});setSubmitError(err.message || 'تعذر الدخول؛ حاول تاني')} finally{setLoading(false)} }
 
   const gameInProgress = previewStatus === 'playing' || previewStatus === 'revealing'
+  const activeIdx = Math.min(code.length, 5)
+
+  const previewMeta = {
+    lobby:      { text: 'الغرفة جاهزة في انتظار البدء', tone: 'var(--success)' },
+    found:      { text: 'تم العثور على الغرفة', tone: 'var(--success)' },
+    tournament: { text: 'هذا كود بطولة — سيتم تحويلك تلقائياً', tone: 'var(--gold)' },
+    not_found:  { text: 'لم يتم العثور على غرفة بهذا الكود', tone: 'var(--alert)' },
+  }[previewStatus]
 
   return (
-    <div className="paper-grain" style={{ minHeight: '100svh', background: 'var(--paper)', display: 'flex', flexDirection: 'column' }}>
+    <div className="ar" dir="rtl" style={{
+      minHeight: '100svh', background: 'var(--paper)', color: 'var(--ink)',
+      display: 'flex', flexDirection: 'column', fontFamily: 'var(--arabic)',
+    }}>
 
-      {/* ── Masthead ───────────────────────────────────────────────────── */}
-      <header style={{
-        borderBottom: '3px double var(--rule-strong)',
-        padding: '13px 20px',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-      }}>
+      <header className="mr-masthead">
         <Link to="/player/dashboard" style={{
-          fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: '0.1em',
-          textTransform: 'uppercase', color: 'var(--ink-3)', textDecoration: 'none',
-        }}>← Back</Link>
+          display: 'inline-flex', alignItems: 'center', gap: 6,
+          fontSize: 13.5, fontWeight: 600, color: 'var(--ink-2)', textDecoration: 'none', padding: '6px 0',
+        }}>
+          <ArrowRight size={16} /> الرئيسية
+        </Link>
 
-        <svg width={28} height={28} viewBox="0 0 100 100" fill="none" aria-label="Med Royale">
-          <circle cx="50" cy="50" r="46" stroke="var(--ink)" strokeWidth="1.5" />
-          <circle cx="50" cy="50" r="40" stroke="var(--ink)" strokeWidth="0.75" opacity="0.4" />
-          <text x="50" y="50" textAnchor="middle" dominantBaseline="central"
-            fontFamily="Fraunces, Georgia, serif" fontSize="28" fontWeight="500" fill="var(--ink)">MR</text>
-        </svg>
+        <span style={{ fontFamily: 'var(--serif)', fontSize: 16, fontWeight: 800, color: 'var(--ink)' }}>
+          Med Royale
+        </span>
 
-        <span className="folio">Join · Room</span>
+        <span className="tag tag-burgundy">دخول غرفة</span>
       </header>
 
-      {/* ── Main ───────────────────────────────────────────────────────── */}
-      <main style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '40px 20px' }}>
-        <div style={{ width: '100%', maxWidth: 380 }}>
-
-          {/* Chapter label */}
-          <p className="folio" style={{ textAlign: 'center', marginBottom: 16, letterSpacing: '0.28em' }}>— CHAPTER II · ADMISSION —</p>
-
-          {/* Headline */}
-          <h1 style={{
-            fontFamily: 'var(--serif)', fontWeight: 400,
-            fontSize: 'clamp(30px, 7vw, 52px)', lineHeight: 1.0,
-            letterSpacing: '-0.025em', margin: '0 0 40px', textAlign: 'center',
-            color: 'var(--ink)',
+      <main style={{
+        flex: 1, display: 'flex', flexDirection: 'column',
+        alignItems: 'center', justifyContent: 'center',
+        padding: '32px 16px 96px',
+      }}>
+        <div className="card mr-fade-up" style={{
+          width: '100%', maxWidth: 440,
+          padding: 'clamp(26px, 5vw, 36px) clamp(18px, 4vw, 30px)',
+          boxShadow: 'var(--shadow-2)',
+        }}>
+          <div style={{
+            width: 48, height: 48, borderRadius: 'var(--r-md)',
+            background: 'color-mix(in srgb, var(--burgundy) 12%, transparent)',
+            color: 'var(--burgundy)', margin: '0 auto 14px',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}>
-            What is the<br />
-            <em style={{ fontWeight: 300 }}>room code?</em>
+            <Hash size={22} />
+          </div>
+
+          <h1 style={{
+            fontSize: 'clamp(24px, 5vw, 30px)', fontWeight: 800,
+            margin: '0 0 6px', textAlign: 'center', color: 'var(--ink)',
+          }}>
+            أدخل كود الغرفة
           </h1>
+          <p style={{ fontSize: 13.5, color: 'var(--ink-3)', textAlign: 'center', margin: '0 0 24px' }}>
+            اطلب الكود المكوّن من 6 حروف أو أرقام من منظّم المسابقة
+          </p>
 
           <form onSubmit={handleJoin}>
-
-            {/* ── Character boxes ───────────────────────────────────── */}
             <div
-              style={{ position: 'relative', marginBottom: 12, cursor: 'text' }}
+              dir="ltr"
+              style={{ position: 'relative', marginBottom: 16, cursor: 'text' }}
               onClick={() => inputRef.current?.focus()}
             >
-              <div style={{ display: 'flex', justifyContent: 'center', gap: 5, pointerEvents: 'none' }}>
+              <div className="mr-code-row">
                 {[0, 1, 2, null, 3, 4, 5].map((charIdx, i) => {
                   if (charIdx === null) return (
                     <div key="sep" style={{
-                      width: 14, display: 'flex', alignItems: 'flex-end',
-                      paddingBottom: 14, justifyContent: 'center',
-                      fontFamily: 'var(--mono)', fontSize: 18, color: 'var(--rule)',
-                    }}>—</div>
+                      width: 10, display: 'flex', alignItems: 'center',
+                      justifyContent: 'center', fontFamily: 'var(--mono)', fontSize: 16, color: 'var(--ink-4)',
+                    }}>–</div>
                   )
                   const ch = code[charIdx] || ''
+                  const isActive = focused && charIdx === activeIdx
                   return (
-                    <div key={i} style={{
-                      width: 44, height: 68,
-                      border: '1px solid var(--ink)', borderBottomWidth: 2,
-                      background: ch ? 'var(--paper-2)' : 'var(--paper)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontFamily: 'var(--serif)', fontSize: 30, fontWeight: 500,
-                      color: 'var(--ink)', transition: 'background 120ms',
-                    }}>{ch}</div>
+                    <div
+                      key={i}
+                      className={`mr-code-box ${ch ? 'mr-code-box-filled' : ''} ${isActive ? 'mr-code-box-active' : ''}`}
+                    >
+                      {ch}
+                    </div>
                   )
                 })}
               </div>
@@ -110,86 +119,96 @@ export default function JoinGame() {
                 type="text"
                 maxLength={6}
                 value={code}
-                onChange={e => setCode(e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase())}
+                onFocus={() => setFocused(true)}
+                onBlur={() => setFocused(false)}
+                onChange={e => {
+                  setCode(e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase())
+                  setSubmitError(null)
+                }}
+                aria-label="كود الغرفة"
                 style={{ position: 'absolute', inset: 0, opacity: 0, width: '100%', height: '100%', cursor: 'text' }}
                 autoComplete="off"
                 autoFocus
               />
             </div>
 
-            <p style={{ fontFamily: 'var(--sans)', fontSize: 12, color: 'var(--ink-4)', textAlign: 'center', marginBottom: 32 }}>
-              Ask your host for the 6-character code.
-            </p>
+            {previewMeta && (
+              <div style={{
+                border: `1px solid ${previewMeta.tone}`,
+                background: `color-mix(in srgb, ${previewMeta.tone} 10%, var(--paper-2))`,
+                borderRadius: 'var(--r-sm)', padding: '9px 12px', marginBottom: 16, textAlign: 'center',
+              }}>
+                <p style={{ fontSize: 12.5, fontWeight: 600, color: previewMeta.tone, margin: 0, textAlign: 'center' }}>
+                  {previewMeta.text}
+                </p>
+              </div>
+            )}
 
-            {/* ── Nickname ─────────────────────────────────────────── */}
-            <div style={{ marginBottom: 16 }}>
-              <div className="folio" style={{ marginBottom: 8 }}>Nickname</div>
+            {gameInProgress && (
+              <div style={{
+                border: '1px solid var(--gold)', background: 'color-mix(in srgb, var(--gold) 10%, var(--paper-2))',
+                borderRadius: 'var(--r-sm)', padding: '12px 14px', marginBottom: 16,
+              }}>
+                <p style={{ fontWeight: 700, fontSize: 13, color: 'var(--gold)', margin: 0 }}>المسابقة شغالة حالياً!</p>
+                <p style={{ fontSize: 12, color: 'var(--ink-2)', margin: '4px 0 0' }}>لو المنظّم قبلك هتدخل وتحل الأسئلة الباقية.</p>
+              </div>
+            )}
+
+            <div style={{ marginBottom: 18 }}>
+              <label htmlFor="mr-join-nickname" style={{ display: 'block', fontSize: 12.5, fontWeight: 600, color: 'var(--ink-2)', marginBottom: 6 }}>
+                اسمك في المسابقة
+              </label>
               <input
+                id="mr-join-nickname"
                 type="text"
-                placeholder="اسمك في اللعبة"
+                placeholder="اكتب اسمك"
                 maxLength={30}
                 value={nickname}
                 onChange={e => setNickname(e.target.value)}
                 dir="rtl"
                 style={{
-                  width: '100%', boxSizing: 'border-box',
-                  border: '1px solid var(--rule)', borderBottomWidth: '2px',
-                  borderColor: 'var(--ink)', background: 'var(--paper-2)',
-                  color: 'var(--ink)', fontFamily: 'var(--arabic)', fontSize: 15,
-                  padding: '11px 14px', outline: 'none',
-                  transition: 'border-color 150ms',
+                  width: '100%', boxSizing: 'border-box', minHeight: 46,
+                  border: '1.5px solid var(--rule-strong)',
+                  borderRadius: 'var(--r-sm)', background: 'var(--paper)',
+                  color: 'var(--ink)', fontFamily: 'var(--arabic)', fontSize: 14.5, fontWeight: 500,
+                  padding: '10px 14px', outline: 'none',
                 }}
               />
             </div>
 
-            {/* ── Game-in-progress notice ───────────────────────────── */}
-            {gameInProgress && (
-              <div style={{
-                border: '1px solid var(--gold)', background: 'rgba(176,137,68,0.06)',
-                padding: '12px 16px', marginBottom: 16,
-              }}>
-                <p className="ar" style={{ fontWeight: 600, fontSize: 13, color: 'var(--gold)', margin: 0 }}>الجيم شغال دلوقتى!</p>
-                <p className="ar" style={{ fontSize: 12, color: 'var(--ink-3)', margin: '4px 0 0' }}>لو الهوست قبلك هتدخل وتحل الأسئلة الباقية.</p>
-              </div>
-            )}
-
-            {/* ── Submit ───────────────────────────────────────────── */}
             <button
               type="submit"
               disabled={loading || code.length !== 6}
+              className="btn btn-burgundy btn-lg"
               style={{
-                width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                padding: '14px 20px', background: 'var(--ink)', color: 'var(--paper)',
-                border: '1px solid var(--ink)', fontFamily: 'var(--sans)', fontSize: 14, fontWeight: 500,
+                width: '100%',
                 cursor: loading || code.length !== 6 ? 'not-allowed' : 'pointer',
-                opacity: loading || code.length !== 6 ? 0.4 : 1,
-                transition: 'opacity 150ms',
+                opacity: loading || code.length !== 6 ? 0.45 : 1,
               }}
             >
-              {loading ? 'Requesting…' : gameInProgress ? 'اطلب الدخول' : 'Request to Join →'}
+              {loading ? 'جاري إرسال الطلب…' : gameInProgress ? 'اطلب الدخول للمسابقة' : 'انضم للغرفة'}
             </button>
-            {submitError && (
-              <p role="alert" className="ar" style={{ marginTop: 12, fontSize: 13, color: 'var(--alert)', textAlign: 'center' }}>{submitError}</p>
-            )}
 
+            {submitError && (
+              <p role="alert" style={{ marginTop: 12, fontSize: 13, fontWeight: 600, color: 'var(--alert)', textAlign: 'center' }}>{submitError}</p>
+            )}
           </form>
         </div>
       </main>
 
-      {/* ── Footer ─────────────────────────────────────────────────────── */}
-      <footer style={{
-        borderTop: '1px solid var(--rule)', padding: '12px 20px',
+      <footer className="rule mr-footer-safe" style={{
+        padding: '14px clamp(16px, 3vw, 28px)',
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+        background: 'var(--paper-2)',
       }}>
         <button
           onClick={() => useAuthStore.getState().signOut()}
           style={{
             background: 'none', border: 'none', cursor: 'pointer',
-            fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: '0.1em',
-            textTransform: 'uppercase', color: 'var(--ink-4)',
+            fontFamily: 'var(--arabic)', fontSize: 12.5, fontWeight: 600, color: 'var(--ink-3)',
           }}
-        >Sign Out</button>
-        <span className="folio">Player · Join</span>
+        >تسجيل الخروج</button>
+        <span style={{ fontSize: 12, color: 'var(--ink-4)' }}>Med Royale</span>
       </footer>
 
     </div>

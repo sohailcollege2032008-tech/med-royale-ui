@@ -14,10 +14,24 @@ export default function QuestionImage({ src, alt = '', className = '', style }) 
   }, [src])
   if (!src || error) return null
   return (
-    <div className="relative overflow-hidden rounded-xl">
-      {!loaded && <div className="absolute inset-0 bg-gray-800 animate-pulse rounded-xl" />}
-      {url && <img src={url} alt={alt} style={style} onLoad={() => setLoaded(true)} onError={() => setError(true)}
-        className={`transition-all duration-500 ${className} ${loaded ? 'opacity-100 blur-0' : 'opacity-0 blur-sm'}`} />}
+    <div style={{ position: 'relative', overflow: 'hidden', borderRadius: 'var(--r-sm)', background: 'var(--paper-2)', marginTop: style?.marginTop ?? 0 }}>
+      {!loaded && (
+        <div style={{
+          position: 'absolute', inset: 0,
+          background: 'var(--paper-3)',
+          animation: 'mr-pulse-bg 1.4s ease-in-out infinite',
+        }} />
+      )}
+      {url && (
+        <img
+          src={url}
+          alt={alt}
+          style={{ ...style, marginTop: 0, display: 'block' }}
+          onLoad={() => setLoaded(true)}
+          onError={() => setError(true)}
+          className={`transition-all duration-300 ${className} ${loaded ? 'opacity-100' : 'opacity-0'}`}
+        />
+      )}
     </div>
   )
 }

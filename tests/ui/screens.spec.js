@@ -83,9 +83,6 @@ for (const screen of SCREENS) {
     const KNOWN_MOBILE_OVERFLOW = new Set([
       'tournament-bracket',
       'tournament-live',
-      'host-dashboard',
-      'host-game-room',
-      'owner-dashboard',
     ])
     const overflow = await page.evaluate(() => {
       const doc = document.documentElement

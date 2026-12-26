@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { Maximize2, Minimize2 } from 'lucide-react'
 
 /**
@@ -47,18 +47,11 @@ export default function FullscreenButton() {
     <button
       onClick={toggleFullscreen}
       title={isFullscreen ? 'تصغير الشاشة' : 'تكبير الشاشة'}
-      className="
-        fixed bottom-10 right-5 z-40
-        w-8 h-8 flex items-center justify-center
-        rounded-xl
-        bg-black/40 backdrop-blur-sm
-        border border-white/10
-        text-white/30 hover:text-white/70
-        hover:border-white/25 hover:bg-black/60
-        transition-all duration-200 active:scale-90
-      "
+      aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+      className="mr-floating-ctrl"
+      style={{ bottom: 14 }}
     >
-      {isFullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+      {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
     </button>
   )
 }
