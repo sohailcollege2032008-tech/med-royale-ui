@@ -32,7 +32,7 @@ export default function ThemeToggle() {
       title={dark ? 'Light mode' : 'Dark mode'}
       aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
       className="mr-floating-ctrl"
-      style={{ bottom: 64 }}
+      style={{ bottom: 58 }}
     >
       {dark ? <Sun size={16} /> : <Moon size={16} />}
     </button>

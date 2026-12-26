@@ -562,25 +562,25 @@ export default function PlayerGameView() {
             <CutStatus players={sortedPlayers} myId={myId} cutSize={cutSize} />
 
             {/* Question card */}
-            <div dir={getDir(currentQ.question, room.force_rtl)} style={{
-              border: '1px solid var(--rule)', borderBottom: '2px solid var(--ink)',
-              borderRadius: 'var(--r-sm)', padding: 'clamp(16px, 3vw, 22px)',
-              background: 'var(--paper)', boxShadow: 'var(--shadow-1)',
+            <div dir={getDir(currentQ.question, room.force_rtl)} className="card" style={{
+              padding: 'clamp(18px, 3vw, 24px)',
+              boxShadow: 'var(--shadow-2)',
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, gap: 8 }}>
-                <span className="folio" style={{ letterSpacing: '0.18em', color: 'var(--burgundy)', fontWeight: 600 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, gap: 10 }}>
+                <span className="tag tag-burgundy" style={{ fontFamily: 'var(--mono)', fontSize: 11, padding: '3px 10px' }}>
                   Q {room.current_question_index + 1} / {room.questions.questions.length}
                 </span>
-                <div style={{ flex: 1, maxWidth: 160, height: 3, background: 'var(--rule)', borderRadius: 2, overflow: 'hidden' }}>
+                <div style={{ flex: 1, maxWidth: 180, height: 6, background: 'var(--paper-3)', borderRadius: 99, overflow: 'hidden' }}>
                   <div style={{
                     height: '100%',
                     width: `${((room.current_question_index + 1) / room.questions.questions.length) * 100}%`,
                     background: 'var(--burgundy)',
+                    borderRadius: 99,
                     transition: 'width 280ms var(--ease-out)',
                   }} />
                 </div>
               </div>
-              <p style={{ fontFamily: 'var(--serif)', fontSize: questionFontSize(currentQ.question), fontWeight: 500, color: 'var(--ink)', lineHeight: 1.6, margin: 0 }}>
+              <p style={{ fontFamily: 'var(--serif)', fontSize: questionFontSize(currentQ.question), fontWeight: 600, color: 'var(--ink)', lineHeight: 1.65, margin: 0 }}>
                 <MathText text={currentQ.question} dir={getDir(currentQ.question, room.force_rtl)} />
               </p>
               {currentQ.image_url && (

@@ -413,16 +413,16 @@ export default function DeckBrowser() {
                 >
                   <div style={{ width: '100%' }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, gap: 8 }}>
-                      <span className="folio" style={{ color: 'var(--burgundy)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                      <span className="tag tag-burgundy" style={{ fontSize: 11, padding: '3px 10px' }}>
                         <BookOpen size={12} />
-                        {deck.question_count || 0} Qs
+                        {deck.question_count || 0} سؤال
                       </span>
-                      <span className="folio" style={{ color: 'var(--ink-4)' }}>DUEL →</span>
+                      <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--navy)' }}>تحدي 1v1 ←</span>
                     </div>
 
                     <h3 dir="auto" style={{
-                      fontFamily: 'var(--serif)', fontSize: 19, fontWeight: 500,
-                      margin: '0 0 6px', color: 'var(--ink)', lineHeight: 1.32,
+                      fontFamily: 'var(--arabic)', fontSize: 17.5, fontWeight: 700,
+                      margin: '0 0 6px', color: 'var(--ink)', lineHeight: 1.38,
                     }}>
                       {deck.title}
                     </h3>
@@ -434,9 +434,9 @@ export default function DeckBrowser() {
                   </div>
 
                   {deck.tags?.length > 0 && (
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, paddingTop: 12, borderTop: '1px solid var(--rule)', width: '100%' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, paddingTop: 12, borderTop: '1px solid var(--rule)', width: '100%' }}>
                       {deck.tags.slice(0, 4).map(tag => (
-                        <span key={tag} className="tag tag-ghost" style={{ fontSize: 9.5, padding: '3px 8px' }}>{tag}</span>
+                        <span key={tag} className="tag tag-ghost" style={{ fontSize: 10, padding: '3px 8px' }}>{tag}</span>
                       ))}
                       {deck.tags.length > 4 && (
                         <span className="folio" style={{ alignSelf: 'center' }}>+{deck.tags.length - 4}</span>
@@ -463,15 +463,16 @@ export default function DeckBrowser() {
         />
       )}
 
-      <footer className="mr-footer-safe" style={{
-        borderTop: '1px solid var(--rule)', padding: '14px clamp(16px, 3vw, 36px)',
+      <footer className="mr-footer-safe rule" style={{
+        padding: '14px clamp(16px, 3vw, 28px)',
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+        background: 'var(--paper-2)',
       }}>
         <button
           onClick={() => navigate('/player/dashboard')}
-          style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-3)' }}
-        >← Dashboard</button>
-        <span className="folio">Player · Decks</span>
+          style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--arabic)', fontSize: 12.5, fontWeight: 600, color: 'var(--ink-2)' }}
+        >→ الرئيسية</button>
+        <span style={{ fontSize: 12, color: 'var(--ink-4)' }}>بنوك الأسئلة</span>
       </footer>
 
     </div>

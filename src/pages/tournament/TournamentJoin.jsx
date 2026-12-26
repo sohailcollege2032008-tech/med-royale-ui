@@ -1,6 +1,7 @@
 import { tournamentService } from '../../services/tournamentService'
 import { useState, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { ArrowRight, Trophy } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
 import { addActiveTournamentId } from '../../utils/activeTournament'
 import { soundManager } from '../../utils/soundManager'
@@ -26,138 +27,87 @@ export default function TournamentJoin() {
 
   const activeIdx = Math.min(code.length, 5)
 
-  /* ── Success state ──────────────────────────────────────────────────────── */
   if (success) {
     return (
-      <div className="paper-grain" style={{ minHeight: '100svh', background: 'var(--paper)', color: 'var(--ink)', display: 'flex', flexDirection: 'column' }}>
-
+      <div className="ar" dir="rtl" style={{ minHeight: '100svh', background: 'var(--paper)', color: 'var(--ink)', display: 'flex', flexDirection: 'column', fontFamily: 'var(--arabic)' }}>
         <header className="mr-masthead">
-          <span className="folio" style={{ flex: 1 }}>Tournament</span>
-          <svg width={30} height={30} viewBox="0 0 100 100" fill="none" aria-label="Med Royale">
-            <circle cx="50" cy="50" r="46" stroke="var(--ink)" strokeWidth="1.5" />
-            <circle cx="50" cy="50" r="40" stroke="var(--ink)" strokeWidth="0.75" opacity="0.4" />
-            <text x="50" y="50" textAnchor="middle" dominantBaseline="central"
-              fontFamily="Fraunces, Georgia, serif" fontSize="28" fontWeight="500" fill="var(--ink)">MR</text>
-          </svg>
-          <span className="folio" style={{ flex: 1, textAlign: 'right', color: 'var(--gold)' }}>Registered</span>
+          <span style={{ fontFamily: 'var(--serif)', fontSize: 16, fontWeight: 800 }}>Med Royale</span>
+          <span className="tag tag-gold">تم التسجيل</span>
         </header>
 
-        <main style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '36px 20px', textAlign: 'center' }}>
-          <div className="mr-fade-up" style={{
-            width: '100%', maxWidth: 420, background: 'var(--paper-2)',
-            border: '1px solid var(--gold)', borderTop: '3px double var(--gold)',
-            borderRadius: 'var(--r-sm)', padding: '36px 28px', boxShadow: 'var(--shadow-2)',
-          }}>
-            <p className="folio" style={{ marginBottom: 12, letterSpacing: '0.24em', color: 'var(--gold)' }}>REGISTERED</p>
-
-            <h1 style={{
-              fontFamily: 'var(--serif)', fontWeight: 400,
-              fontSize: 'clamp(34px, 7vw, 52px)', lineHeight: 1.0,
-              letterSpacing: '-0.025em', margin: '0 0 20px', color: 'var(--ink)',
-            }}>
-              You're <em style={{ fontWeight: 400, color: 'var(--gold)' }}>enrolled.</em>
-            </h1>
-
+        <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px 16px 96px' }}>
+          <div className="card mr-fade-up" style={{ width: '100%', maxWidth: 420, padding: '34px 26px', textAlign: 'center', boxShadow: 'var(--shadow-2)' }}>
             <div style={{
-              border: '1px solid var(--rule)', background: 'var(--paper)',
-              borderRadius: 'var(--r-sm)', padding: '14px 18px', marginBottom: 24,
+              width: 56, height: 56, borderRadius: '50%',
+              background: 'color-mix(in srgb, var(--gold) 15%, transparent)',
+              color: 'var(--gold)', margin: '0 auto 14px',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
-              <p className="ar" style={{ fontWeight: 600, fontSize: 14, color: 'var(--gold)', margin: '0 0 4px', textAlign: 'center' }}>تم التسجيل بنجاح</p>
-              <p className="ar" style={{ fontSize: 13.5, color: 'var(--ink-2)', margin: 0, textAlign: 'center' }}>
-                تم تسجيلك في بطولة <strong style={{ color: 'var(--ink)' }}>{tournamentTitle}</strong>
-              </p>
-              <p className="ar" style={{ fontSize: 12, color: 'var(--ink-3)', margin: '6px 0 0', textAlign: 'center' }}>انتظر بدء المرحلة الأولى</p>
+              <Trophy size={26} />
             </div>
-
-            <button
-              onClick={() => navigate(`/tournament/${tournamentId}/wait`)}
-              className="btn btn-solid btn-lg ar"
-              style={{ width: '100%', fontFamily: 'var(--arabic)' }}
-            >
+            <h1 style={{ fontSize: 26, fontWeight: 800, margin: '0 0 8px' }}>تم تسجيلك بنجاح!</h1>
+            <p style={{ fontSize: 14, color: 'var(--ink-2)', margin: '0 0 22px', lineHeight: 1.7 }}>
+              أنت الآن ضمن المشاركين في بطولة <strong>{tournamentTitle}</strong>. انتظر بدء المرحلة الأولى.
+            </p>
+            <button onClick={() => navigate(`/tournament/${tournamentId}/wait`)} className="btn btn-burgundy btn-lg" style={{ width: '100%' }}>
               انتقل لصفحة الانتظار
             </button>
           </div>
         </main>
-
-        <footer style={{ borderTop: '1px solid var(--rule)', padding: '14px 20px', display: 'flex', justifyContent: 'center' }}>
-          <span className="folio">Player · Tournament</span>
-        </footer>
-
       </div>
     )
   }
 
-  /* ── Join form ──────────────────────────────────────────────────────────── */
   return (
-    <div className="paper-grain" style={{ minHeight: '100svh', background: 'var(--paper)', color: 'var(--ink)', display: 'flex', flexDirection: 'column' }}>
-
+    <div className="ar" dir="rtl" style={{ minHeight: '100svh', background: 'var(--paper)', color: 'var(--ink)', display: 'flex', flexDirection: 'column', fontFamily: 'var(--arabic)' }}>
       <header className="mr-masthead">
         <button
           onClick={() => navigate('/player/dashboard')}
           style={{
             background: 'none', border: 'none', cursor: 'pointer',
-            fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: '0.1em',
-            textTransform: 'uppercase', color: 'var(--ink-3)', padding: '6px 0',
+            display: 'inline-flex', alignItems: 'center', gap: 6,
+            fontFamily: 'var(--arabic)', fontSize: 13.5, fontWeight: 600, color: 'var(--ink-2)', padding: '6px 0',
           }}
         >
-          ← Back
+          <ArrowRight size={16} /> الرئيسية
         </button>
 
-        <svg width={30} height={30} viewBox="0 0 100 100" fill="none" aria-label="Med Royale">
-          <circle cx="50" cy="50" r="46" stroke="var(--ink)" strokeWidth="1.5" />
-          <circle cx="50" cy="50" r="40" stroke="var(--ink)" strokeWidth="0.75" opacity="0.4" />
-          <text x="50" y="50" textAnchor="middle" dominantBaseline="central"
-            fontFamily="Fraunces, Georgia, serif" fontSize="28" fontWeight="500" fill="var(--ink)">MR</text>
-        </svg>
-
-        <span className="folio">Join · Tournament</span>
+        <span style={{ fontFamily: 'var(--serif)', fontSize: 16, fontWeight: 800 }}>Med Royale</span>
+        <span className="tag tag-gold">بطولة</span>
       </header>
 
-      <main style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '36px 18px' }}>
-        <div className="mr-fade-up" style={{
+      <main style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '32px 16px 96px' }}>
+        <div className="card mr-fade-up" style={{
           width: '100%', maxWidth: 440,
-          background: 'var(--paper-2)',
-          border: '1px solid var(--rule)',
-          borderTop: '3px double var(--gold)',
-          borderRadius: 'var(--r-sm)',
-          padding: 'clamp(28px, 5vw, 40px) clamp(18px, 4vw, 32px)',
+          padding: 'clamp(26px, 5vw, 36px) clamp(18px, 4vw, 30px)',
           boxShadow: 'var(--shadow-2)',
         }}>
+          <div style={{
+            width: 48, height: 48, borderRadius: 'var(--r-md)',
+            background: 'color-mix(in srgb, var(--gold) 14%, transparent)',
+            color: 'var(--gold)', margin: '0 auto 14px',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+          }}>
+            <Trophy size={22} />
+          </div>
 
-          <p className="folio" style={{ textAlign: 'center', marginBottom: 12, letterSpacing: '0.24em', color: 'var(--gold)' }}>
-            CHAPTER III · TOURNAMENT
+          <h1 style={{ fontSize: 'clamp(24px, 5vw, 30px)', fontWeight: 800, margin: '0 0 6px', textAlign: 'center' }}>
+            أدخل كود البطولة
+          </h1>
+          <p style={{ fontSize: 13.5, color: 'var(--ink-3)', textAlign: 'center', margin: '0 0 24px' }}>
+            اطلب كود البطولة المكوّن من 6 حروف من منظّم البطولة
           </p>
 
-          <h1 style={{
-            fontFamily: 'var(--serif)', fontWeight: 400,
-            fontSize: 'clamp(30px, 7vw, 46px)', lineHeight: 1.04,
-            letterSpacing: '-0.025em', margin: '0 0 28px', textAlign: 'center',
-            color: 'var(--ink)',
-          }}>
-            What is the<br />
-            <em style={{ fontWeight: 400, color: 'var(--gold)' }}>tournament code?</em>
-          </h1>
-
-          {/* Character boxes */}
-          <div
-            style={{ position: 'relative', marginBottom: 12, cursor: 'text' }}
-            onClick={() => inputRef.current?.focus()}
-          >
+          <div dir="ltr" style={{ position: 'relative', marginBottom: 18, cursor: 'text' }} onClick={() => inputRef.current?.focus()}>
             <div className="mr-code-row">
               {[0, 1, 2, null, 3, 4, 5].map((charIdx, i) => {
                 if (charIdx === null) return (
-                  <div key="sep" style={{
-                    width: 12, display: 'flex', alignItems: 'center',
-                    justifyContent: 'center', fontFamily: 'var(--mono)', fontSize: 16, color: 'var(--ink-4)',
-                  }}>–</div>
+                  <div key="sep" style={{ width: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--mono)', fontSize: 16, color: 'var(--ink-4)' }}>–</div>
                 )
                 const ch = code[charIdx] || ''
                 const isActive = focused && charIdx === activeIdx
                 return (
-                  <div
-                    key={i}
-                    className={`mr-code-box mr-code-box-gold ${ch ? 'mr-code-box-filled' : ''} ${isActive ? 'mr-code-box-active' : ''}`}
-                  >
+                  <div key={i} className={`mr-code-box mr-code-box-gold ${ch ? 'mr-code-box-filled' : ''} ${isActive ? 'mr-code-box-active' : ''}`}>
                     {ch}
                   </div>
                 )
@@ -175,46 +125,36 @@ export default function TournamentJoin() {
                 setError(null)
               }}
               onKeyDown={e => e.key === 'Enter' && handleJoin()}
-              aria-label="Tournament code"
+              aria-label="كود البطولة"
               style={{ position: 'absolute', inset: 0, opacity: 0, width: '100%', height: '100%', cursor: 'text' }}
               autoComplete="off"
               autoFocus
             />
           </div>
 
-          <p className="ar" style={{ fontSize: 12.5, color: 'var(--ink-3)', textAlign: 'center', marginBottom: 24 }}>
-            اطلب كود البطولة المكوّن من 6 حروف من منظم البطولة
-          </p>
-
           {error && (
             <div style={{
-              border: '1px solid var(--alert)', background: 'color-mix(in srgb, var(--alert) 8%, var(--paper))',
+              border: '1px solid var(--alert)', background: 'color-mix(in srgb, var(--alert) 8%, var(--paper-2))',
               borderRadius: 'var(--r-sm)', padding: '10px 14px', marginBottom: 16,
             }}>
-              <p className="ar" style={{ fontSize: 13, color: 'var(--alert)', margin: 0, textAlign: 'center' }}>{error}</p>
+              <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--alert)', margin: 0, textAlign: 'center' }}>{error}</p>
             </div>
           )}
 
           <button
             onClick={handleJoin}
             disabled={loading || code.trim().length !== 6}
-            className="btn btn-solid btn-lg ar"
+            className="btn btn-lg"
             style={{
-              width: '100%', fontFamily: 'var(--arabic)', fontWeight: 600,
+              width: '100%', background: 'var(--gold)', color: '#FFFFFF',
               cursor: loading || code.trim().length !== 6 ? 'not-allowed' : 'pointer',
-              opacity: loading || code.trim().length !== 6 ? 0.42 : 1,
+              opacity: loading || code.trim().length !== 6 ? 0.45 : 1,
             }}
           >
             {loading ? 'جاري البحث…' : 'انضم للبطولة'}
           </button>
-
         </div>
       </main>
-
-      <footer style={{ borderTop: '1px solid var(--rule)', padding: '14px 20px', display: 'flex', justifyContent: 'center' }}>
-        <span className="folio">Player · Tournament</span>
-      </footer>
-
     </div>
   )
 }

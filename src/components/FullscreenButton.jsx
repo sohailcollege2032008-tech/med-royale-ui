@@ -49,7 +49,7 @@ export default function FullscreenButton() {
       title={isFullscreen ? 'تصغير الشاشة' : 'تكبير الشاشة'}
       aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
       className="mr-floating-ctrl"
-      style={{ bottom: 18 }}
+      style={{ bottom: 14 }}
     >
       {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
     </button>

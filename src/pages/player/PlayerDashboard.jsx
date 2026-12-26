@@ -4,32 +4,45 @@ import { profileRepository } from '../../repositories/profileRepository'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useNavigate } from 'react-router-dom'
-import { RotateCcw, Trophy, Zap, X, Bell, CheckCheck, Users, Swords, User, ArrowLeft, LogOut } from 'lucide-react'
+import { RotateCcw, Trophy, Zap, X, Bell, CheckCheck, Users, Swords, User, ArrowLeft, LogOut, Hash } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
 import { useAuthStore } from '../../stores/authStore'
 import { getActiveTournamentIds, removeActiveTournamentId, addActiveTournamentId } from '../../utils/activeTournament'
 
-/* ── Notification Panel ─────────────────────────────────────────────────────── */
+function BrandMark() {
+  return (
+    <Link to="/player/dashboard" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: 'var(--ink)' }}>
+      <div style={{
+        width: 34, height: 34, borderRadius: 'var(--r-sm)',
+        background: 'var(--burgundy)', color: '#FFFFFF',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        fontFamily: 'var(--serif)', fontWeight: 800, fontSize: 14, flexShrink: 0,
+      }}>
+        MR
+      </div>
+      <span style={{ fontFamily: 'var(--serif)', fontSize: 16, fontWeight: 800, letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>
+        Med Royale
+      </span>
+    </Link>
+  )
+}
+
 function NotificationPanel({ notifications, uid, onClose, onMarkAllRead }) {
   return createPortal(
     <>
       <div className="fixed inset-0 z-[49998]" onClick={onClose} />
       <div dir="rtl" style={{
-        position: 'fixed', top: 64, left: 16, width: 'min(320px, calc(100vw - 24px))',
-        background: 'var(--paper)', border: '1px solid var(--rule-strong)',
-        borderTop: '3px double var(--rule-strong)', borderRadius: 'var(--r-sm)',
-        boxShadow: 'var(--shadow-3)', zIndex: 49999, overflow: 'hidden', fontFamily: 'var(--arabic)',
+        position: 'fixed', top: 64, left: 16, width: 'min(330px, calc(100vw - 24px))',
+        background: 'var(--paper-2)', border: '1px solid var(--rule)',
+        borderRadius: 'var(--r-md)', boxShadow: 'var(--shadow-3)',
+        zIndex: 49999, overflow: 'hidden', fontFamily: 'var(--arabic)',
       }}>
         <div style={{
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '12px 16px', borderBottom: '1px solid var(--rule)', background: 'var(--paper-2)',
+          padding: '12px 16px', borderBottom: '1px solid var(--rule)',
         }}>
           <span style={{ fontWeight: 700, fontSize: 14, color: 'var(--ink)' }}>الإشعارات</span>
-          <button
-            onClick={onClose}
-            aria-label="إغلاق الإشعارات"
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--ink-3)', padding: 4, display: 'flex' }}
-          >
+          <button onClick={onClose} aria-label="إغلاق الإشعارات" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--ink-3)', padding: 4, display: 'flex' }}>
             <X size={16} />
           </button>
         </div>
@@ -40,7 +53,7 @@ function NotificationPanel({ notifications, uid, onClose, onMarkAllRead }) {
           ) : notifications.map(n => (
             <div key={n.id} style={{
               padding: '12px 16px', borderBottom: '1px solid var(--rule)',
-              background: !n.read ? 'color-mix(in srgb, var(--burgundy) 6%, var(--paper))' : 'transparent',
+              background: !n.read ? 'color-mix(in srgb, var(--burgundy) 5%, var(--paper-2))' : 'transparent',
             }}>
               {n.type === 'game_finished' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -77,7 +90,7 @@ function NotificationPanel({ notifications, uid, onClose, onMarkAllRead }) {
         </div>
 
         {notifications.length > 0 && (
-          <div style={{ padding: '10px 16px', borderTop: '1px solid var(--rule)', background: 'var(--paper-2)' }}>
+          <div style={{ padding: '10px 16px', borderTop: '1px solid var(--rule)', background: 'var(--paper)' }}>
             <button onClick={onMarkAllRead} style={{
               display: 'flex', alignItems: 'center', gap: 6,
               width: '100%', background: 'none', border: 'none', cursor: 'pointer',
@@ -111,8 +124,6 @@ export default function PlayerDashboard() {
   const [tournamentEliminated, setTournamentEliminated] = useState(false)
   const [notifications,        setNotifications]        = useState([])
   const [showNotifications,    setShowNotifications]    = useState(false)
-
-  // Quick-join room code straight from dashboard (1-step UX)
   const [quickCode, setQuickCode] = useState('')
   const [joining, setJoining] = useState(false)
   const [joinError, setJoinError] = useState(null)
@@ -212,28 +223,21 @@ export default function PlayerDashboard() {
   const hasActiveBanners = showTournament || showDuelRejoin
 
   return (
-    <div className="paper-grain ar" dir="rtl" style={{ minHeight: '100svh', background: 'var(--paper)', color: 'var(--ink)', display: 'flex', flexDirection: 'column', fontFamily: 'var(--arabic)' }}>
+    <div className="ar" dir="rtl" style={{
+      minHeight: '100svh', background: 'var(--paper)', color: 'var(--ink)',
+      display: 'flex', flexDirection: 'column', fontFamily: 'var(--arabic)',
+    }}>
 
-      {/* Persistent Arabic-first Header */}
-      <header className="mr-masthead" style={{ gap: 12 }}>
-        <Link to="/player/dashboard" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: 'var(--ink)' }}>
-          <svg width={32} height={32} viewBox="0 0 100 100" fill="none" aria-hidden="true">
-            <circle cx="50" cy="50" r="46" stroke="var(--ink)" strokeWidth="1.5" />
-            <circle cx="50" cy="50" r="40" stroke="var(--ink)" strokeWidth="0.75" opacity="0.4" />
-            <text x="50" y="54" textAnchor="middle" dominantBaseline="central"
-              fontFamily="Fraunces, Georgia, serif" fontSize="28" fontWeight="500" fill="var(--ink)">MR</text>
-          </svg>
-          <span style={{ fontFamily: 'var(--serif)', fontSize: 16, fontWeight: 500, letterSpacing: '0.08em', whiteSpace: 'nowrap' }}>
-            MED ROYALE
-          </span>
-        </Link>
+      {/* Sticky App Header */}
+      <header className="mr-masthead">
+        <BrandMark />
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <button
             onClick={() => { setShowNotifications(v => !v); if (!showNotifications) markAllRead() }}
             aria-label="الإشعارات"
             style={{
-              position: 'relative', background: 'var(--paper-2)', border: '1px solid var(--rule)',
+              position: 'relative', background: 'var(--paper-3)', border: '1px solid var(--rule)',
               borderRadius: 'var(--r-sm)', width: 38, height: 38, cursor: 'pointer', color: 'var(--ink-2)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}
@@ -241,9 +245,9 @@ export default function PlayerDashboard() {
             <Bell size={16} />
             {unreadCount > 0 && (
               <span style={{
-                position: 'absolute', top: -5, left: -5,
+                position: 'absolute', top: -4, left: -4,
                 minWidth: 18, height: 18, padding: '0 4px', borderRadius: '999px',
-                background: 'var(--burgundy)', color: '#F4F1EA',
+                background: 'var(--burgundy)', color: '#FFFFFF',
                 fontSize: 9.5, fontFamily: 'var(--mono)', fontWeight: 700,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>{unreadCount}</span>
@@ -252,17 +256,17 @@ export default function PlayerDashboard() {
 
           <Link to="/player/profile" aria-label="حسابي" style={{
             display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none',
-            padding: '3px 10px 3px 3px', borderRadius: '999px',
-            border: '1px solid var(--rule)', background: 'var(--paper-2)', color: 'var(--ink)',
+            padding: '3px 10px 3px 4px', borderRadius: 'var(--r-full)',
+            border: '1px solid var(--rule)', background: 'var(--paper-3)', color: 'var(--ink)',
           }}>
             {profile?.avatar_url ? (
-              <img src={profile.avatar_url} alt="" style={{ width: 30, height: 30, borderRadius: '50%', objectFit: 'cover' }} />
+              <img src={profile.avatar_url} alt="" style={{ width: 28, height: 28, borderRadius: '50%', objectFit: 'cover' }} />
             ) : (
-              <div style={{ width: 30, height: 30, borderRadius: '50%', background: 'var(--ink)', color: 'var(--paper)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700 }}>
+              <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'var(--ink)', color: 'var(--paper)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700 }}>
                 {firstName.slice(0, 1)}
               </div>
             )}
-            <span className="mr-masthead-side" style={{ fontSize: 13, fontWeight: 600 }}>{firstName}</span>
+            <span className="mr-masthead-side" style={{ fontSize: 12.5, fontWeight: 600 }}>{firstName}</span>
           </Link>
         </div>
       </header>
@@ -276,36 +280,52 @@ export default function PlayerDashboard() {
         />
       )}
 
-      <main className="mr-container" style={{ flex: 1, maxWidth: 920, paddingTop: 'clamp(24px, 4vw, 40px)', paddingBottom: 64, display: 'flex', flexDirection: 'column', gap: 22 }}>
+      <main className="mr-container" style={{
+        flex: 1, maxWidth: 940,
+        paddingTop: 'clamp(24px, 4vw, 40px)',
+        paddingBottom: 112,
+        display: 'flex', flexDirection: 'column', gap: 22,
+      }}>
 
-        {/* Welcome Greeting */}
-        <section className="mr-fade-up">
-          <h1 style={{ fontSize: 'clamp(26px, 4.5vw, 38px)', fontWeight: 800, margin: 0, color: 'var(--ink)', lineHeight: 1.25 }}>
-            أهلاً يا <span style={{ color: 'var(--burgundy)' }}>{firstName}</span>
-          </h1>
-          <p style={{ fontSize: 14.5, color: 'var(--ink-3)', margin: '4px 0 0' }}>
-            جاهز للجولة الجاية؟ ادخل كود الغرفة مباشرة أو اختار تحدي.
-          </p>
+        {/* Greeting */}
+        <section className="mr-fade-up" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+          <div>
+            <h1 style={{ fontSize: 'clamp(24px, 4.2vw, 34px)', fontWeight: 800, margin: 0, color: 'var(--ink)', lineHeight: 1.25 }}>
+              أهلاً يا <span style={{ color: 'var(--burgundy)' }}>{firstName}</span>
+            </h1>
+            <p style={{ fontSize: 14, color: 'var(--ink-3)', margin: '4px 0 0' }}>
+              جاهز للتحدي؟ ادخل كود الغرفة أو اختار نمط اللعب.
+            </p>
+          </div>
+          <Link to="/player/profile" className="btn btn-soft btn-sm">
+            <User size={14} /> حسابي
+          </Link>
         </section>
 
         {/* Active Live Banners */}
         {hasActiveBanners && (
           <section className="mr-fade-up mr-fade-up-1" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {showTournament && (
-              <div style={{
-                border: `1px solid ${activeTournament.status === 'ffa' && !tournamentEliminated ? 'var(--gold)' : 'var(--burgundy)'}`,
-                borderRight: `4px solid ${activeTournament.status === 'ffa' && !tournamentEliminated ? 'var(--gold)' : 'var(--burgundy)'}`,
-                borderRadius: 'var(--r-sm)', padding: '14px 16px',
+              <div className="card" style={{
+                borderColor: activeTournament.status === 'ffa' && !tournamentEliminated ? 'var(--gold)' : 'var(--burgundy)',
+                padding: '14px 16px',
                 background: activeTournament.status === 'ffa' && !tournamentEliminated
-                  ? 'color-mix(in srgb, var(--gold) 9%, var(--paper))'
-                  : 'color-mix(in srgb, var(--burgundy) 8%, var(--paper))',
+                  ? 'color-mix(in srgb, var(--gold) 8%, var(--paper-2))'
+                  : 'color-mix(in srgb, var(--burgundy) 7%, var(--paper-2))',
                 display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12,
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flex: '1 1 200px' }}>
-                  {activeTournament.status === 'ffa' && !tournamentEliminated ? <Zap size={18} style={{ color: 'var(--gold)' }} /> : <Trophy size={18} style={{ color: 'var(--burgundy)' }} />}
+                  <div style={{
+                    width: 36, height: 36, borderRadius: 'var(--r-sm)', flexShrink: 0,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    background: activeTournament.status === 'ffa' && !tournamentEliminated ? 'var(--gold)' : 'var(--burgundy)',
+                    color: '#FFFFFF',
+                  }}>
+                    {activeTournament.status === 'ffa' && !tournamentEliminated ? <Zap size={17} /> : <Trophy size={17} />}
+                  </div>
                   <div style={{ minWidth: 0 }}>
-                    <p style={{ fontWeight: 700, fontSize: 14.5, color: 'var(--ink)', margin: 0 }}>{activeTournament.title}</p>
-                    <p style={{ fontSize: 12.5, margin: '2px 0 0', color: activeTournament.status === 'ffa' && !tournamentEliminated ? 'var(--gold)' : 'var(--burgundy)', fontWeight: 600 }}>
+                    <p style={{ fontWeight: 700, fontSize: 14, color: 'var(--ink)', margin: 0 }}>{activeTournament.title}</p>
+                    <p style={{ fontSize: 12, margin: '2px 0 0', color: activeTournament.status === 'ffa' && !tournamentEliminated ? 'var(--gold)' : 'var(--burgundy)', fontWeight: 600 }}>
                       {tournamentEliminated && activeTournament.status !== 'finished'
                         ? 'خرجت من البطولة'
                         : (TOURNAMENT_STATUS_AR[activeTournament.status] || activeTournament.status)}
@@ -317,10 +337,8 @@ export default function PlayerDashboard() {
                     onClick={() => navigate(tournamentDest)}
                     className="btn btn-sm"
                     style={{
-                      fontFamily: 'var(--arabic)', fontWeight: 700,
                       background: activeTournament.status === 'ffa' && !tournamentEliminated ? 'var(--gold)' : 'var(--burgundy)',
-                      borderColor: activeTournament.status === 'ffa' && !tournamentEliminated ? 'var(--gold)' : 'var(--burgundy)',
-                      color: '#F4F1EA',
+                      color: '#FFFFFF', fontWeight: 700,
                     }}
                   >
                     {activeTournament.status === 'finished' ? 'النتيجة النهائية' : tournamentEliminated ? 'شجرة البطولة' : 'متابعة البطولة'}
@@ -337,11 +355,12 @@ export default function PlayerDashboard() {
             {showDuelRejoin && (
               <button
                 onClick={() => navigate(rejoinPath)}
+                className="card"
                 style={{
                   width: '100%', display: 'flex', alignItems: 'center', gap: 12,
-                  background: 'color-mix(in srgb, var(--gold) 9%, var(--paper))',
-                  border: '1px solid var(--gold)', borderRight: '4px solid var(--gold)',
-                  borderRadius: 'var(--r-sm)', padding: '14px 16px', cursor: 'pointer', textAlign: 'right',
+                  borderColor: 'var(--gold)',
+                  background: 'color-mix(in srgb, var(--gold) 8%, var(--paper-2))',
+                  padding: '14px 16px', cursor: 'pointer', textAlign: 'right',
                 }}
               >
                 <RotateCcw size={17} style={{ color: 'var(--gold)', flexShrink: 0 }} />
@@ -349,34 +368,34 @@ export default function PlayerDashboard() {
                   <p style={{ fontWeight: 700, fontSize: 14, color: 'var(--ink)', margin: 0 }}>عندك تحدي شغال دلوقتي</p>
                   <p style={{ fontSize: 12, color: 'var(--ink-3)', margin: '2px 0 0' }}>{activeDuel.deck_title}</p>
                 </div>
-                <span className="tag tag-gold" style={{ fontFamily: 'var(--arabic)', fontWeight: 700 }}>ارجع للتحدي</span>
+                <span className="tag tag-gold">ارجع للتحدي</span>
               </button>
             )}
           </section>
         )}
 
-        {/* Quick-Join Room Card (Primary Action, 1-step UX) */}
+        {/* Primary Quick-Join Hero Card */}
         <section className="mr-fade-up mr-fade-up-1" style={{
-          background: 'var(--ink)', color: 'var(--paper)',
-          borderRadius: 'var(--r-md)', padding: 'clamp(22px, 3.5vw, 30px)',
+          background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
+          color: '#F8FAFC',
+          borderRadius: 'var(--r-lg)',
+          padding: 'clamp(22px, 3.5vw, 30px)',
           boxShadow: 'var(--shadow-2)',
           display: 'flex', flexDirection: 'column', gap: 16,
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <div style={{
-                width: 42, height: 42, borderRadius: 'var(--r-sm)',
-                background: 'color-mix(in srgb, var(--paper) 12%, transparent)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-              }}>
-                <Users size={20} style={{ color: 'var(--paper)' }} />
-              </div>
-              <div>
-                <h2 style={{ fontSize: 20, fontWeight: 700, margin: 0, color: 'var(--paper)' }}>ادخل غرفة مسابقة</h2>
-                <p style={{ fontSize: 13, color: 'var(--paper)', opacity: 0.8, margin: '2px 0 0' }}>
-                  اكتب كود الغرفة (أو البطولة) المكوّن من 6 حروف
-                </p>
-              </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{
+              width: 44, height: 44, borderRadius: 'var(--r-sm)',
+              background: 'rgba(255,255,255,0.12)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+            }}>
+              <Hash size={21} style={{ color: '#FFFFFF' }} />
+            </div>
+            <div>
+              <h2 style={{ fontSize: 19, fontWeight: 700, margin: 0, color: '#FFFFFF' }}>انضم لغرفة أو بطولة</h2>
+              <p style={{ fontSize: 13, color: 'rgba(248,250,252,0.78)', margin: '2px 0 0' }}>
+                اكتب الكود المكوّن من 6 حروف وادخل فوراً
+              </p>
             </div>
           </div>
 
@@ -393,11 +412,11 @@ export default function PlayerDashboard() {
               placeholder="ROOM62"
               aria-label="كود الغرفة"
               style={{
-                flex: '1 1 200px', minHeight: 48,
+                flex: '1 1 200px', minHeight: 50,
                 padding: '10px 16px',
                 fontFamily: 'var(--mono)', fontSize: 18, fontWeight: 700, letterSpacing: '0.22em',
                 textAlign: 'center', textTransform: 'uppercase',
-                background: 'var(--paper)', color: 'var(--ink)',
+                background: '#FFFFFF', color: '#0F172A',
                 border: '2px solid transparent', borderRadius: 'var(--r-sm)', outline: 'none',
               }}
             />
@@ -405,10 +424,7 @@ export default function PlayerDashboard() {
               type="submit"
               disabled={joining}
               className="btn btn-burgundy btn-lg"
-              style={{
-                flex: '0 0 auto', minWidth: 160,
-                fontFamily: 'var(--arabic)', fontWeight: 700, fontSize: 15,
-              }}
+              style={{ flex: '1 1 160px', maxWidth: 220 }}
             >
               {joining ? 'جاري الدخول…' : quickCode.length === 6 ? 'ادخل الآن' : 'شاشة الكود'}
               <ArrowLeft size={16} />
@@ -416,76 +432,91 @@ export default function PlayerDashboard() {
           </form>
 
           {joinError && (
-            <p role="alert" style={{ fontSize: 13, fontWeight: 600, color: '#F5B5A9', margin: 0 }}>{joinError}</p>
+            <p role="alert" style={{ fontSize: 13, fontWeight: 600, color: '#FCA5A5', margin: 0 }}>{joinError}</p>
           )}
         </section>
 
-        {/* Secondary Actions Grid */}
-        <section className="mr-fade-up mr-fade-up-2" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 14 }}>
-
-          <Link to="/player/decks" style={{
+        {/* Action Cards Grid */}
+        <section className="mr-fade-up mr-fade-up-2" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16 }}>
+          <Link to="/player/decks" className="card" style={{
+            padding: 22, textDecoration: 'none', color: 'var(--ink)',
             display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18,
-            padding: '22px', textDecoration: 'none',
-            background: 'var(--paper-2)', border: '1px solid var(--rule)',
-            borderTop: '3px solid var(--burgundy)', borderRadius: 'var(--r-sm)',
-            color: 'var(--ink)', transition: 'transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out)',
+            transition: 'border-color 160ms var(--ease-out), transform 160ms var(--ease-out)',
           }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{
-                width: 40, height: 40, borderRadius: 'var(--r-xs)',
-                background: 'color-mix(in srgb, var(--burgundy) 12%, var(--paper))',
+                width: 42, height: 42, borderRadius: 'var(--r-sm)',
+                background: 'color-mix(in srgb, var(--burgundy) 12%, transparent)',
                 color: 'var(--burgundy)', display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
-                <Swords size={20} />
+                <Swords size={21} />
               </div>
-              <h3 style={{ fontSize: 19, fontWeight: 700, margin: 0 }}>تحدي 1v1 مع زميلك</h3>
+              <h3 style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>تحدي 1v1 مع زميلك</h3>
               <p style={{ fontSize: 13.5, color: 'var(--ink-3)', lineHeight: 1.65, margin: 0 }}>
-                تصفّح بنوك الأسئلة المتاحة وابدأ مباراة سريعة مع أي زميل.
+                تصفّح بنوك الأسئلة المتاحة وابدأ مباراة ثنائية سريعة.
               </p>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 13, fontWeight: 700, color: 'var(--burgundy)' }}>
-              <span>تصفّح البنوك</span>
-              <ArrowLeft size={16} />
-            </div>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 700, color: 'var(--burgundy)' }}>
+              تصفّح البنوك <ArrowLeft size={15} />
+            </span>
           </Link>
 
-          <Link to="/tournament/join" style={{
+          <Link to="/tournament/join" className="card" style={{
+            padding: 22, textDecoration: 'none', color: 'var(--ink)',
             display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18,
-            padding: '22px', textDecoration: 'none',
-            background: 'var(--paper-2)', border: '1px solid var(--rule)',
-            borderTop: '3px solid var(--gold)', borderRadius: 'var(--r-sm)',
-            color: 'var(--ink)', transition: 'transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out)',
+            transition: 'border-color 160ms var(--ease-out), transform 160ms var(--ease-out)',
           }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{
-                width: 40, height: 40, borderRadius: 'var(--r-xs)',
-                background: 'color-mix(in srgb, var(--gold) 14%, var(--paper))',
+                width: 42, height: 42, borderRadius: 'var(--r-sm)',
+                background: 'color-mix(in srgb, var(--gold) 14%, transparent)',
                 color: 'var(--gold)', display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
-                <Trophy size={20} />
+                <Trophy size={21} />
               </div>
-              <h3 style={{ fontSize: 19, fontWeight: 700, margin: 0 }}>انضم لبطولة</h3>
+              <h3 style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>انضم لبطولة</h3>
               <p style={{ fontSize: 13.5, color: 'var(--ink-3)', lineHeight: 1.65, margin: 0 }}>
                 سجّل بكود البطولة ونافس في التصفيات وشجرة النهائيات الحية.
               </p>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 13, fontWeight: 700, color: 'var(--gold)' }}>
-              <span>إدخال كود البطولة</span>
-              <ArrowLeft size={16} />
-            </div>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 700, color: 'var(--gold)' }}>
+              إدخال كود البطولة <ArrowLeft size={15} />
+            </span>
           </Link>
 
+          <Link to="/player/join" className="card" style={{
+            padding: 22, textDecoration: 'none', color: 'var(--ink)',
+            display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18,
+            transition: 'border-color 160ms var(--ease-out), transform 160ms var(--ease-out)',
+          }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{
+                width: 42, height: 42, borderRadius: 'var(--r-sm)',
+                background: 'color-mix(in srgb, var(--navy) 12%, transparent)',
+                color: 'var(--navy)', display: 'flex', alignItems: 'center', justifyContent: 'center',
+              }}>
+                <Users size={21} />
+              </div>
+              <h3 style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>غرفة مسابقة مباشرة</h3>
+              <p style={{ fontSize: 13.5, color: 'var(--ink-3)', lineHeight: 1.65, margin: 0 }}>
+                افتح شاشة إدخال الكود الكاملة واختر اسمك في المسابقة.
+              </p>
+            </div>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 700, color: 'var(--navy)' }}>
+              دخول بكود الغرفة <ArrowLeft size={15} />
+            </span>
+          </Link>
         </section>
 
-        {/* Quick Links Row */}
+        {/* Bottom Utility Row */}
         <section style={{ display: 'flex', flexWrap: 'wrap', gap: 10, paddingTop: 4 }}>
-          <Link to="/player/profile" className="btn btn-soft btn-sm" style={{ fontFamily: 'var(--arabic)', fontWeight: 600 }}>
-            <User size={14} /> حسابي وسجل المباريات
+          <Link to="/player/profile" className="btn btn-soft btn-sm">
+            <User size={14} /> سجل المباريات والإحصائيات
           </Link>
           <button
             onClick={() => useAuthStore.getState().signOut()}
             className="btn btn-soft btn-sm"
-            style={{ fontFamily: 'var(--arabic)', fontWeight: 600, color: 'var(--alert)', borderColor: 'color-mix(in srgb, var(--alert) 35%, var(--rule))' }}
+            style={{ color: 'var(--alert)' }}
           >
             <LogOut size={14} /> تسجيل الخروج
           </button>

@@ -31,10 +31,10 @@
   --choice-d: #3C6E47;
 
   /* Typography */
-  --serif:    'Fraunces', Georgia, serif;
-  --sans:     'Cairo', 'Inter Tight', system-ui, sans-serif;
-  --arabic:   'Cairo', system-ui, sans-serif;
-  --mono:     'JetBrains Mono', monospace;
+  --serif:    'Plus Jakarta Sans', 'Alexandria', system-ui, sans-serif;
+  --sans:     'Alexandria', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --arabic:   'Alexandria', system-ui, sans-serif;
+  --mono:     'JetBrains Mono', ui-monospace, monospace;
 
   /* Spacing (8-pt scale) */
   --sp-1: 4px;   --sp-2: 8px;   --sp-3: 12px;
