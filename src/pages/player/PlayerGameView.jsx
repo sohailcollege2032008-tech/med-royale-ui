@@ -17,6 +17,7 @@ import { useServerClock } from '../../hooks/useServerClock'
 import { Trophy, WifiOff, Download, Loader2, Edit2, Check, X } from 'lucide-react'
 import confetti from 'canvas-confetti'
 import QuestionImage from '../../components/QuestionImage'
+import AnswerSheet from '../../components/player/AnswerSheet'
 
 import { arPoints } from '../../utils/arabicCount'
 
@@ -409,6 +410,17 @@ export default function PlayerGameView() {
   )
 
   const currentQ = room.questions?.questions?.[room.current_question_index]
+  // The correct answer arrives as an index (`correct_choice`) or inside the
+  // reveal record (`correct_choice` / `correct_answer`). Older code compared a
+  // choice string to that object, so the reveal never highlighted the answer.
+  const revealedEntry = room.revealed_answers?.[room.current_question_index]
+  const revealedCorrectIndex = Number.isInteger(room.correct_choice)
+    ? room.correct_choice
+    : Number.isInteger(revealedEntry?.correct_choice)
+      ? revealedEntry.correct_choice
+      : Number.isInteger(revealedEntry?.correct_answer)
+        ? revealedEntry.correct_answer
+        : null
   const myId     = session?.uid
 
   // Live standings (same comparator as gameRunner: score ↓, correct ↓, speed ↑)
@@ -616,62 +628,13 @@ export default function PlayerGameView() {
             )}
 
             {/* Choices */}
-            {!answerLocked ? (
-              <div dir={getDir(currentQ.question, room.force_rtl)} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                {currentQ.choices.map((choice, idx) => (
-                  <button key={idx} onClick={() => handleChoiceClick(idx)} style={{
-                    display: 'flex', alignItems: 'center', gap: 10,
-                    padding: '12px 14px',
-                    background: 'var(--paper)', color: 'var(--ink)',
-                    border: '1px solid var(--rule)', borderBottomWidth: 2, borderBottomColor: 'var(--ink)',
-                    cursor: 'pointer', textAlign: 'left',
-                    transition: 'background 80ms',
-                  }}
-                    onMouseEnter={e => e.currentTarget.style.background = 'var(--paper-2)'}
-                    onMouseLeave={e => e.currentTarget.style.background = 'var(--paper)'}
-                  >
-                    <span style={{
-                      width: 26, height: 26, flexShrink: 0,
-                      border: '1px solid var(--rule)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 700, color: 'var(--ink-3)',
-                    }}>
-                      {String.fromCharCode(65 + idx)}
-                    </span>
-                    <span style={{ fontFamily: 'var(--serif)', fontSize: 14, fontWeight: 500, color: 'var(--ink)', lineHeight: 1.4 }}>
-                      <MathText text={choice} dir={getDir(choice, room.force_rtl)} />
-                    </span>
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <div dir={getDir(currentQ.question, room.force_rtl)} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                {currentQ.choices.map((choice, idx) => {
-                  const isPicked = idx === selectedChoice
-                  return (
-                    <div key={idx} style={{
-                      display: 'flex', alignItems: 'center', gap: 10,
-                      padding: '12px 14px',
-                      background: isPicked ? 'var(--ink)' : 'var(--paper)',
-                      border: `1px solid ${isPicked ? 'var(--ink)' : 'var(--rule)'}`,
-                      opacity: isPicked ? 1 : 0.35,
-                    }}>
-                      <span style={{
-                        width: 26, height: 26, flexShrink: 0,
-                        border: `1px solid ${isPicked ? 'var(--paper-2)' : 'var(--rule)'}`,
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 700,
-                        color: isPicked ? 'var(--paper)' : 'var(--ink-3)',
-                      }}>
-                        {String.fromCharCode(65 + idx)}
-                      </span>
-                      <span style={{ fontFamily: 'var(--serif)', fontSize: 14, fontWeight: 500, color: isPicked ? 'var(--paper)' : 'var(--ink)', lineHeight: 1.4 }}>
-                        <MathText text={choice} dir={getDir(choice, room.force_rtl)} />
-                      </span>
-                    </div>
-                  )
-                })}
-              </div>
-            )}
+            <AnswerSheet
+              choices={currentQ.choices}
+              forceRtl={room.force_rtl}
+              mode={answerLocked ? 'locked' : 'select'}
+              selectedIndex={selectedChoice}
+              onSelect={handleChoiceClick}
+            />
 
             {answerLocked && !revealedResult && (
               <div style={{ textAlign: 'center', padding: '8px 0', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
@@ -721,48 +684,17 @@ export default function PlayerGameView() {
             </div>
 
             {/* Revealed choices */}
-            <div dir={getDir(currentQ.question, room.force_rtl)} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-              {currentQ.choices.map((choice, idx) => {
-                const revealedAnswer = room.revealed_answers?.[room.current_question_index]
-                const isCorrect = choice === revealedAnswer
-                const isPicked  = idx === selectedChoice
-                return (
-                  <div key={idx} style={{
-                    display: 'flex', alignItems: 'center', gap: 10,
-                    padding: '12px 14px',
-                    border: isCorrect
-                      ? '2px solid #22c55e'
-                      : isPicked
-                        ? `2px solid var(--alert)`
-                        : '1px solid var(--rule)',
-                    background: isCorrect
-                      ? 'rgba(34,197,94,0.07)'
-                      : isPicked
-                        ? 'rgba(180,48,57,0.07)'
-                        : 'var(--paper)',
-                    opacity: (!isCorrect && !isPicked) ? 0.3 : 1,
-                  }}>
-                    <span style={{
-                      width: 26, height: 26, flexShrink: 0,
-                      background: isCorrect ? '#22c55e' : isPicked ? 'var(--alert)' : 'transparent',
-                      border: `1px solid ${isCorrect ? '#22c55e' : isPicked ? 'var(--alert)' : 'var(--rule)'}`,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 700,
-                      color: (isCorrect || isPicked) ? 'var(--paper)' : 'var(--ink-3)',
-                    }}>
-                      {isCorrect ? '✓' : isPicked ? '✗' : String.fromCharCode(65 + idx)}
-                    </span>
-                    <span style={{ fontFamily: 'var(--serif)', fontSize: 14, fontWeight: 500, color: 'var(--ink)', lineHeight: 1.4 }}>
-                      <MathText text={choice} dir={getDir(choice, room.force_rtl)} />
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
+            <AnswerSheet
+              choices={currentQ.choices}
+              forceRtl={room.force_rtl}
+              mode="reveal"
+              selectedIndex={selectedChoice}
+              correctIndex={revealedCorrectIndex}
+            />
 
             {/* Result card */}
             {revealedResult ? (
-              <div style={{
+              <div role="status" aria-live="polite" style={{
                 border: revealedResult.didNotAnswer
                   ? '1px solid var(--rule)'
                   : revealedResult.is_correct

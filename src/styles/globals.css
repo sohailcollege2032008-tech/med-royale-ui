@@ -265,3 +265,125 @@
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.3; }
 }
+
+/* ─── Answer sheet (MCQ rows) ─────────────────────────────────────────────
+   One ledger-style row per choice: fixed 44px key badge, the choice text, and
+   a reserved status slot so the reveal never reflows the sheet. States are
+   driven by data-state so both themes come from the tokens above. */
+.mr-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mr-answer {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  text-align: start;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-inline-start: 3px solid transparent;
+  border-radius: 2px;
+  font: inherit;
+  cursor: pointer;
+  transition: background 140ms cubic-bezier(0.2, 0, 0, 1),
+              border-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              opacity 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.mr-answer__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.mr-answer__text {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: inherit;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mr-answer__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: transparent;
+}
+
+.mr-answer[aria-disabled='true'] { cursor: default; }
+
+.mr-answer:not([aria-disabled='true']):hover {
+  background: var(--paper-2);
+  border-color: var(--rule-strong);
+}
+
+.mr-answer:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.mr-answer[data-state='selected'] {
+  background: var(--paper-2);
+  border-color: var(--navy);
+  border-inline-start-color: var(--navy);
+}
+.mr-answer[data-state='selected'] .mr-answer__key {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--paper);
+}
+
+.mr-answer[data-state='correct'] {
+  background: color-mix(in srgb, var(--success) 10%, var(--paper));
+  border-color: var(--success);
+  border-inline-start-color: var(--success);
+}
+.mr-answer[data-state='correct'] .mr-answer__key {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--paper);
+}
+.mr-answer[data-state='correct'] .mr-answer__mark { color: var(--success); }
+
+.mr-answer[data-state='wrong'] {
+  background: color-mix(in srgb, var(--alert) 10%, var(--paper));
+  border-color: var(--alert);
+  border-inline-start-color: var(--alert);
+}
+.mr-answer[data-state='wrong'] .mr-answer__key {
+  background: var(--alert);
+  border-color: var(--alert);
+  color: var(--paper);
+}
+.mr-answer[data-state='wrong'] .mr-answer__mark { color: var(--alert); }
+
+.mr-answer[data-state='muted'] { opacity: 0.62; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-answer { transition-duration: 0ms; }
+}
